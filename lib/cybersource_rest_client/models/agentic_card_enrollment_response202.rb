@@ -16,10 +16,13 @@ module CyberSource
     # Client Correlation Id used during the tokenization or during FIDO assertion.
     attr_accessor :client_correlation_id
 
-    # Enrollment status.
+    # Enrollment status.   Possible values:   - `PENDING` - enrollment is not yet complete. Complete the authentication flow indicated by `pendingEvents` (for example, a Passkey assertion) to finish enrollment.   - `EXPIRED` - the enrollment attempt is no longer usable. Re-enroll the card.   - `CANCELLED` - the enrollment attempt was cancelled. Re-enroll the card. 
     attr_accessor :status
 
-    # Set of events that are pending completion.
+    # Resolved tokenizedCardId when the enroll request used paymentInformation.transientToken. Not present when the request used another payment reference. Use this value as paymentInformation.tokenizedCard.id in subsequent purchase-intent and credential operations.
+    attr_accessor :tokenized_card_id
+
+    # Set of events that are pending completion.   Possible values:   - `PENDING_CARDHOLDER_AUTHENTICATION` - complete cardholder authentication (for example, a Passkey assertion) to finish enrollment. 
     attr_accessor :pending_events
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -27,6 +30,7 @@ module CyberSource
       {
         :'client_correlation_id' => :'clientCorrelationId',
         :'status' => :'status',
+        :'tokenized_card_id' => :'tokenizedCardId',
         :'pending_events' => :'pendingEvents'
       }
     end
@@ -36,6 +40,7 @@ module CyberSource
       {
         :'client_correlation_id' => :'client_correlation_id',
         :'status' => :'status',
+        :'tokenized_card_id' => :'tokenized_card_id',
         :'pending_events' => :'pending_events'
       }
     end
@@ -45,6 +50,7 @@ module CyberSource
       {
         :'client_correlation_id' => :'String',
         :'status' => :'String',
+        :'tokenized_card_id' => :'String',
         :'pending_events' => :'Array<String>'
       }
     end
@@ -63,6 +69,10 @@ module CyberSource
 
       if attributes.has_key?(:'status')
         self.status = attributes[:'status']
+      end
+
+      if attributes.has_key?(:'tokenizedCardId')
+        self.tokenized_card_id = attributes[:'tokenizedCardId']
       end
 
       if attributes.has_key?(:'pendingEvents')
@@ -97,6 +107,7 @@ module CyberSource
       self.class == o.class &&
           client_correlation_id == o.client_correlation_id &&
           status == o.status &&
+          tokenized_card_id == o.tokenized_card_id &&
           pending_events == o.pending_events
     end
 
@@ -109,7 +120,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, status, pending_events].hash
+      [client_correlation_id, status, tokenized_card_id, pending_events].hash
     end
 
     # Builds the object from hash

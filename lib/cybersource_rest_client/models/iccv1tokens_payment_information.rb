@@ -12,7 +12,7 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, or instrumentIdentifier must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
+  # Payment Information data. References the tokenized payment card to use for this transaction. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided. The instrumentIdentifier is the most commonly used reference. If you have a TMS instrument identifier, provide it in instrumentIdentifier.id.
   class Iccv1tokensPaymentInformation
     attr_accessor :customer
 
@@ -20,12 +20,15 @@ module CyberSource
 
     attr_accessor :instrument_identifier
 
+    attr_accessor :tokenized_card
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'customer' => :'customer',
         :'payment_instrument' => :'paymentInstrument',
-        :'instrument_identifier' => :'instrumentIdentifier'
+        :'instrument_identifier' => :'instrumentIdentifier',
+        :'tokenized_card' => :'tokenizedCard'
       }
     end
 
@@ -34,7 +37,8 @@ module CyberSource
       {
         :'customer' => :'customer',
         :'payment_instrument' => :'payment_instrument',
-        :'instrument_identifier' => :'instrument_identifier'
+        :'instrument_identifier' => :'instrument_identifier',
+        :'tokenized_card' => :'tokenized_card'
       }
     end
 
@@ -43,7 +47,8 @@ module CyberSource
       {
         :'customer' => :'Iccv1tokensPaymentInformationCustomer',
         :'payment_instrument' => :'Iccv1tokensPaymentInformationPaymentInstrument',
-        :'instrument_identifier' => :'Iccv1tokensPaymentInformationInstrumentIdentifier'
+        :'instrument_identifier' => :'Iccv1tokensPaymentInformationInstrumentIdentifier',
+        :'tokenized_card' => :'Iccv1tokensPaymentInformationTokenizedCard'
       }
     end
 
@@ -66,23 +71,22 @@ module CyberSource
       if attributes.has_key?(:'instrumentIdentifier')
         self.instrument_identifier = attributes[:'instrumentIdentifier']
       end
+
+      if attributes.has_key?(:'tokenizedCard')
+        self.tokenized_card = attributes[:'tokenizedCard']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @instrument_identifier.nil?
-        invalid_properties.push('invalid value for "instrument_identifier", instrument_identifier cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @instrument_identifier.nil?
       true
     end
 
@@ -93,7 +97,8 @@ module CyberSource
       self.class == o.class &&
           customer == o.customer &&
           payment_instrument == o.payment_instrument &&
-          instrument_identifier == o.instrument_identifier
+          instrument_identifier == o.instrument_identifier &&
+          tokenized_card == o.tokenized_card
     end
 
     # @see the `==` method
@@ -105,7 +110,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [customer, payment_instrument, instrument_identifier].hash
+      [customer, payment_instrument, instrument_identifier, tokenized_card].hash
     end
 
     # Builds the object from hash

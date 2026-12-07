@@ -13,15 +13,17 @@ require 'date'
 
 module CyberSource
   class AgenticCancelPurchaseIntentRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :payment_information
 
     attr_accessor :device_information
 
-    # Assurance data.
+    # (Required) Assurance data.   Not used for purchase intents created with Credentials for instruction, though it is still required; populate it the same way you would for other purchase intents. 
     attr_accessor :assurance_data
+
+    attr_accessor :agent
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -29,7 +31,8 @@ module CyberSource
         :'client_correlation_id' => :'clientCorrelationId',
         :'payment_information' => :'paymentInformation',
         :'device_information' => :'deviceInformation',
-        :'assurance_data' => :'assuranceData'
+        :'assurance_data' => :'assuranceData',
+        :'agent' => :'agent'
       }
     end
 
@@ -39,7 +42,8 @@ module CyberSource
         :'client_correlation_id' => :'client_correlation_id',
         :'payment_information' => :'payment_information',
         :'device_information' => :'device_information',
-        :'assurance_data' => :'assurance_data'
+        :'assurance_data' => :'assurance_data',
+        :'agent' => :'agent'
       }
     end
 
@@ -49,7 +53,8 @@ module CyberSource
         :'client_correlation_id' => :'String',
         :'payment_information' => :'Iccv1tokensPaymentInformation',
         :'device_information' => :'Iccv1tokensDeviceInformation',
-        :'assurance_data' => :'Array<Iccv1tokensAssuranceData>'
+        :'assurance_data' => :'Array<Iccv1tokensAssuranceData>',
+        :'agent' => :'Iccv1credentialsforinstructionAgent'
       }
     end
 
@@ -78,6 +83,10 @@ module CyberSource
           self.assurance_data = value
         end
       end
+
+      if attributes.has_key?(:'agent')
+        self.agent = attributes[:'agent']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -91,6 +100,10 @@ module CyberSource
       #if @client_correlation_id !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "client_correlation_id", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
+
+      if @payment_information.nil?
+        invalid_properties.push('invalid value for "payment_information", payment_information cannot be nil.')
+      end
 
       if @device_information.nil?
         invalid_properties.push('invalid value for "device_information", device_information cannot be nil.')
@@ -108,6 +121,7 @@ module CyberSource
     def valid?
       return false if @client_correlation_id.nil?
       #return false if @client_correlation_id !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @payment_information.nil?
       return false if @device_information.nil?
       return false if @assurance_data.nil?
       true
@@ -135,7 +149,8 @@ module CyberSource
           client_correlation_id == o.client_correlation_id &&
           payment_information == o.payment_information &&
           device_information == o.device_information &&
-          assurance_data == o.assurance_data
+          assurance_data == o.assurance_data &&
+          agent == o.agent
     end
 
     # @see the `==` method
@@ -147,7 +162,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, payment_information, device_information, assurance_data].hash
+      [client_correlation_id, payment_information, device_information, assurance_data, agent].hash
     end
 
     # Builds the object from hash

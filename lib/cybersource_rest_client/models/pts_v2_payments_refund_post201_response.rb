@@ -87,7 +87,7 @@ module CyberSource
         :'reconciliation_id' => :'String',
         :'client_reference_information' => :'PtsV2PaymentsRefundPost201ResponseClientReferenceInformation',
         :'refund_amount_details' => :'PtsV2PaymentsRefundPost201ResponseRefundAmountDetails',
-        :'processing_information' => :'PtsV2PaymentsCapturesPost201ResponseProcessingInformation',
+        :'processing_information' => :'PtsV2PaymentsRefundPost201ResponseProcessingInformation',
         :'processor_information' => :'PtsV2PaymentsRefundPost201ResponseProcessorInformation',
         :'order_information' => :'PtsV2PaymentsRefundPost201ResponseOrderInformation',
         :'point_of_sale_information' => :'PtsV2PaymentsCapturesPost201ResponsePointOfSaleInformation',

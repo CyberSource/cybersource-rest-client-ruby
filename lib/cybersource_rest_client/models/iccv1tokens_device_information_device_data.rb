@@ -14,16 +14,16 @@ require 'date'
 module CyberSource
   # Device data.
   class Iccv1tokensDeviceInformationDeviceData
-    # Type of device being used.   Example values are:   - Mobile Phone - Tablet - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
+    # (Required) Type of device being used. This is a free-text field; the following are example values, not an exhaustive enumeration.   Channel labels such as PC, H5, or APP are not device types and should not be sent here.   Describe the physical device instead (for example, Stationary Computer, Laptop, or Mobile Phone).   Example values are:   - Mobile Phone - Tablet - Laptop - Personal Assistant - Connected Auto - Home Appliance - Wearable - Stationary Computer - E-Reader - Handheld Gaming Devices - Other 
     attr_accessor :type
 
-    # Manufacturer of the device.
+    # (Optional) Manufacturer of the device.
     attr_accessor :manufacturer
 
-    # Brand name of the device.
+    # (Required) Brand name of the device.
     attr_accessor :brand
 
-    # Specific model of the device.
+    # (Optional) Specific model of the device.
     attr_accessor :model
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -56,7 +56,7 @@ module CyberSource
         :'cavv' => :'String',
         :'xid' => :'String',
         :'transaction_id' => :'String',
-        :'strong_authentication' => :'TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication'
+        :'strong_authentication' => :'ConsumerAuthenticationInformationStrongAuthentication'
       }
     end
 

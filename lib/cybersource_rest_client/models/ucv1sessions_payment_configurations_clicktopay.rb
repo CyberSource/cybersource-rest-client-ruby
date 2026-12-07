@@ -19,11 +19,22 @@ module CyberSource
     # allowedCardNetworks (optional): Specifies the card networks eligible for Click to Pay. When provided, only the listed networks invoke Click to Pay; when omitted, all Click to Pay–supported networks in the top-level allowedCardNetworks configuration are eligible.<br><br>  Optional field: This field can be configured through the Merchant Experience Screens in the Business Center.  The configured value may be overridden on a per transaction basis in the uc/v1/sessions API request. 
     attr_accessor :allowed_card_networks
 
+    # Merchant Recognition Tokens (MRT) issued to the merchant for a recognized returning Click to Pay consumer. Pass the MRT issued by the network SRC as received, unmodified. A maximum of 10 MRTs can be provided in a single Sessions request.<br><br>  allowedPaymentTypes must include CLICKTOPAY for recognitionTokens to have any effect.<br><br>  ⚠ MRTs are network-specific and are not interchangeable. A Visa MRT is recognised only by Visa and a Mastercard MRT only by Mastercard; one network cannot recognise the consumer from another network's token. Store the latest MRT returned for the consumer and send all of them (one per network) in recognitionTokens.<br><br>  Where the MRT is returned: after a Click to Pay checkout, the new MRT is returned inside the transient token when a consumer selects to be recognized on that device. Decode the transient token JWT and read the top-level recognitionToken claim; store it against the consumer and send it back in recognitionTokens the next time a Click to Pay session is loaded for this consumer. The sample tokens are shortened placeholders. Replace them with real tokens returned in your Transient Token response.<br><br>  Optional field. 
+    attr_accessor :recognition_tokens
+
+    # This is for the use case of Click to Pay performing Authentication only and has no linkage to Payer Authentication or using consumerAuthentication within Unified Checkout Complete Mandate.<br><br>  networkConfigurations (optional): Per-network acquirer BIN and MID details used for Click to Pay authentication per Click to Pay configured card network. These values can be set in the Enterprise Business Centre (EBC), via Boarding API or passed in via this request. Where values exist within EBC and are passed into the Capture Context request, the Capture Context request will take priority and override EBC values. Supply a block only for the networks that need an override. acquirerBIN and acquirerMerchantId must be sent together for a network; one without the other is rejected. A network without a block uses the values that have been set in EBC or via the Boarding API.<br><br>  ⚠ You must provide payloadRequested = AUTHENTICATED along with the networkConfigurations values in order for Click to Pay to perform Authentication with the newly provided values. If these values are set and payloadRequested = NON_AUTHENTICATED then the request is rejected. To suppress Click to Pay authentication when this has been enabled in EBC, send payloadRequested = NON_AUTHENTICATED without networkConfigurations. Please note that this will only suppress Click to Pay Authentication and will not impact Payer Authentication or consumerAuthentication via Complete Mandate.<br><br>  Optional field. 
+    attr_accessor :network_configurations
+
+    attr_accessor :authentication_preferences
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'auto_check_enrollment' => :'autoCheckEnrollment',
-        :'allowed_card_networks' => :'allowedCardNetworks'
+        :'allowed_card_networks' => :'allowedCardNetworks',
+        :'recognition_tokens' => :'recognitionTokens',
+        :'network_configurations' => :'networkConfigurations',
+        :'authentication_preferences' => :'authenticationPreferences'
       }
     end
 
@@ -31,7 +42,10 @@ module CyberSource
     def self.json_map
       {
         :'auto_check_enrollment' => :'auto_check_enrollment',
-        :'allowed_card_networks' => :'allowed_card_networks'
+        :'allowed_card_networks' => :'allowed_card_networks',
+        :'recognition_tokens' => :'recognition_tokens',
+        :'network_configurations' => :'network_configurations',
+        :'authentication_preferences' => :'authentication_preferences'
       }
     end
 
@@ -39,7 +53,10 @@ module CyberSource
     def self.swagger_types
       {
         :'auto_check_enrollment' => :'BOOLEAN',
-        :'allowed_card_networks' => :'Array<String>'
+        :'allowed_card_networks' => :'Array<String>',
+        :'recognition_tokens' => :'Array<String>',
+        :'network_configurations' => :'Hash<String, Ucv1sessionsPaymentConfigurationsCLICKTOPAYNetworkConfigurationsAdditionalProperties>',
+        :'authentication_preferences' => :'Ucv1sessionsPaymentConfigurationsCLICKTOPAYAuthenticationPreferences'
       }
     end
 
@@ -59,6 +76,22 @@ module CyberSource
         if (value = attributes[:'allowedCardNetworks']).is_a?(Array)
           self.allowed_card_networks = value
         end
+      end
+
+      if attributes.has_key?(:'recognitionTokens')
+        if (value = attributes[:'recognitionTokens']).is_a?(Array)
+          self.recognition_tokens = value
+        end
+      end
+
+      if attributes.has_key?(:'networkConfigurations')
+        if (value = attributes[:'networkConfigurations']).is_a?(Hash)
+          self.network_configurations = value
+        end
+      end
+
+      if attributes.has_key?(:'authenticationPreferences')
+        self.authentication_preferences = attributes[:'authenticationPreferences']
       end
     end
 
@@ -81,7 +114,10 @@ module CyberSource
       return true if self.equal?(o)
       self.class == o.class &&
           auto_check_enrollment == o.auto_check_enrollment &&
-          allowed_card_networks == o.allowed_card_networks
+          allowed_card_networks == o.allowed_card_networks &&
+          recognition_tokens == o.recognition_tokens &&
+          network_configurations == o.network_configurations &&
+          authentication_preferences == o.authentication_preferences
     end
 
     # @see the `==` method
@@ -93,7 +129,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [auto_check_enrollment, allowed_card_networks].hash
+      [auto_check_enrollment, allowed_card_networks, recognition_tokens, network_configurations, authentication_preferences].hash
     end
 
     # Builds the object from hash

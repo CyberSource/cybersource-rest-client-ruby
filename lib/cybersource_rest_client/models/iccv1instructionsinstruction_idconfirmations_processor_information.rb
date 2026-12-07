@@ -14,36 +14,36 @@ require 'date'
 module CyberSource
   # Payment/Transaction Confirmation Data provided by the payment processor/acquirer.
   class Iccv1instructionsinstructionIdconfirmationsProcessorInformation
-    # A unique reference ID that represents the dynamic data associated with a transaction
+    # (Optional) A unique reference ID that represents the dynamic data associated with a transaction. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :dynamic_data_id
 
-    # Type of payment transaction Possible values:   - 'PURCHASE'   - 'AUTHORIZATION'   - 'CAPTURE'   - 'REFUND'   - 'REVERSAL'   - 'VERIFICATION'   - 'CHARGEBACK'   - 'FRAUD' 
+    # (Conditional) Type of payment transaction. Required for other purchase intents; ignored for purchase intents created with Credentials for instruction. Purchase intents created with Credentials for instruction are those whose instruction was created by /icc/v1/credentials-for-instruction (the VIC V2 bundle API), which has no transaction type.   Possible values:   - 'PURCHASE'   - 'AUTHORIZATION'   - 'CAPTURE'   - 'REFUND'   - 'REVERSAL'   - 'VERIFICATION'   - 'CHARGEBACK'   - 'FRAUD' 
     attr_accessor :transaction_type
 
-    # Status of payment transaction Possible values:   - 'APPROVED'   - 'DECLINED'   - 'PENDING'   - 'ERROR'   - 'CANCELLED' 
+    # (Required) Status of payment transaction   Possible values:   - 'APPROVED'   - 'DECLINED'   - 'PENDING'   - 'ERROR'   - 'CANCELLED'    For purchase intents created with Credentials for instruction, only `APPROVED`, `DECLINED`, and `CANCELLED` are accepted. 
     attr_accessor :transaction_status
 
-    # 2 Digit Response code sent directly from the payment processor
+    # (Optional) 2 Digit Response code sent directly from the payment processor. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :response_code
 
-    # Date and time of the transaction (UTC time in Epoch format)
+    # (Required) Date and time of the transaction (UTC time in Epoch format)
     attr_accessor :transaction_timestamp
 
-    # Authorization code. Returned when the processor returns this value
+    # (Optional) Authorization code. Returned when the processor returns this value. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :approval_code
 
-    # Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction
+    # (Optional) Unique number to identify the transaction. It is used with other data elements to identify and track all messages related to a transaction. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :retrieval_reference_number
 
-    # System Trace Audit Number. Audit number assigned by the payment network
+    # (Optional) System Trace Audit Number. Audit number assigned by the payment network. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :system_trace_audit_number
 
-    # Acquirer Reference Number. Reference number assigned by the acquirer
+    # (Optional) Acquirer Reference Number. Reference number assigned by the acquirer. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :acquirer_reference_number
 
     attr_accessor :amount_detail
 
-    # Method of entering payment card information Possible values:     - 'EMV'   - 'CONTACTLESS'   - 'MANUAL'   - 'ECOMMERCE'   - 'WALLET' 
+    # (Optional) Method of entering payment card information   Possible values:     - 'EMV'   - 'CONTACTLESS'   - 'MANUAL'   - 'ECOMMERCE'   - 'WALLET'    Ignored for purchase intents created with Credentials for instruction. 
     attr_accessor :entry_mode
 
     attr_accessor :payment_instrument
@@ -167,10 +167,6 @@ module CyberSource
         #invalid_properties.push('invalid value for "dynamic_data_id", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
-      if @transaction_type.nil?
-        invalid_properties.push('invalid value for "transaction_type", transaction_type cannot be nil.')
-      end
-
       if @transaction_status.nil?
         invalid_properties.push('invalid value for "transaction_status", transaction_status cannot be nil.')
       end
@@ -179,7 +175,11 @@ module CyberSource
         #invalid_properties.push('invalid value for "response_code", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
-      #if !@transaction_timestamp.nil? && @transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      if @transaction_timestamp.nil?
+        invalid_properties.push('invalid value for "transaction_timestamp", transaction_timestamp cannot be nil.')
+      end
+
+      #if @transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "transaction_timestamp", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
@@ -206,10 +206,10 @@ module CyberSource
     # @return true if the model is valid
     def valid?
       #return false if !@dynamic_data_id.nil? && @dynamic_data_id !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
-      return false if @transaction_type.nil?
       return false if @transaction_status.nil?
       #return false if !@response_code.nil? && @response_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
-      #return false if !@transaction_timestamp.nil? && @transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @transaction_timestamp.nil?
+      #return false if @transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@approval_code.nil? && @approval_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@retrieval_reference_number.nil? && @retrieval_reference_number !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@system_trace_audit_number.nil? && @system_trace_audit_number !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
@@ -240,7 +240,11 @@ module CyberSource
     # Custom attribute writer method with validation
     # @param [Object] transaction_timestamp Value to be assigned
     def transaction_timestamp=(transaction_timestamp)
-      #if !transaction_timestamp.nil? && transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      #if transaction_timestamp.nil?
+        #fail ArgumentError, 'transaction_timestamp cannot be nil'
+      #end
+
+      #if transaction_timestamp !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #fail ArgumentError, 'invalid value for "transaction_timestamp", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.'
       #end
 

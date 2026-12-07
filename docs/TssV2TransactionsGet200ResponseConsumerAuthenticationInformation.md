@@ -7,6 +7,6 @@ Name | Type | Description | Notes
 **cavv** | **String** | Cardholder authentication verification value (CAVV). | [optional] 
 **xid** | **String** | Transaction identifier.  | [optional] 
 **transaction_id** | **String** | Payer auth Transaction identifier. | [optional] 
-**strong_authentication** | [**TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication**](TssV2TransactionsGet200ResponseConsumerAuthenticationInformationStrongAuthentication.md) |  | [optional] 
+**strong_authentication** | [**ConsumerAuthenticationInformationStrongAuthentication**](ConsumerAuthenticationInformationStrongAuthentication.md) |  | [optional] 
 
 

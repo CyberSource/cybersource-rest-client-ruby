@@ -13,25 +13,27 @@ require 'date'
 
 module CyberSource
   class AgenticCreatePurchaseIntentRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :payment_information
 
     attr_accessor :device_information
 
-    # Assurance data.
+    # (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
     attr_accessor :assurance_data
 
-    # Mandate data.
+    # (Required) Mandate data.
     attr_accessor :mandates
 
     attr_accessor :buyer_information
 
-    # Indicates whether the transaction is recurring. Default value is false.
+    attr_accessor :consumer
+
+    # (Optional) Indicates whether the transaction is recurring. Default value is false.
     attr_accessor :is_recurring
 
-    # Recap - A summary or condensed version of user prompts that leads to the purchase.
+    # (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
     attr_accessor :consumer_prompt
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -43,6 +45,7 @@ module CyberSource
         :'assurance_data' => :'assuranceData',
         :'mandates' => :'mandates',
         :'buyer_information' => :'buyerInformation',
+        :'consumer' => :'consumer',
         :'is_recurring' => :'isRecurring',
         :'consumer_prompt' => :'consumerPrompt'
       }
@@ -57,6 +60,7 @@ module CyberSource
         :'assurance_data' => :'assurance_data',
         :'mandates' => :'mandates',
         :'buyer_information' => :'buyer_information',
+        :'consumer' => :'consumer',
         :'is_recurring' => :'is_recurring',
         :'consumer_prompt' => :'consumer_prompt'
       }
@@ -71,6 +75,7 @@ module CyberSource
         :'assurance_data' => :'Array<Iccv1tokensAssuranceData>',
         :'mandates' => :'Array<Iccv1instructionsMandates>',
         :'buyer_information' => :'Iccv1tokensBuyerInformation',
+        :'consumer' => :'Iccv1autofillConsumer',
         :'is_recurring' => :'BOOLEAN',
         :'consumer_prompt' => :'String'
       }
@@ -110,6 +115,10 @@ module CyberSource
 
       if attributes.has_key?(:'buyerInformation')
         self.buyer_information = attributes[:'buyerInformation']
+      end
+
+      if attributes.has_key?(:'consumer')
+        self.consumer = attributes[:'consumer']
       end
 
       if attributes.has_key?(:'isRecurring')
@@ -204,6 +213,7 @@ module CyberSource
           assurance_data == o.assurance_data &&
           mandates == o.mandates &&
           buyer_information == o.buyer_information &&
+          consumer == o.consumer &&
           is_recurring == o.is_recurring &&
           consumer_prompt == o.consumer_prompt
     end
@@ -217,7 +227,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, payment_information, device_information, assurance_data, mandates, buyer_information, is_recurring, consumer_prompt].hash
+      [client_correlation_id, payment_information, device_information, assurance_data, mandates, buyer_information, consumer, is_recurring, consumer_prompt].hash
     end
 
     # Builds the object from hash

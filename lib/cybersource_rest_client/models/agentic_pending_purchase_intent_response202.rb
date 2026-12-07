@@ -19,14 +19,11 @@ module CyberSource
     # Unique instruction identifier.
     attr_accessor :instruction_id
 
-    # Purchase status.
+    # Purchase status.   Possible values:   - `PENDING` - authentication or another listed pending event must be completed before the intent can proceed.   - `INPROGRESS` - the intent is still being processed. Obtain the current state by calling Retrieve payment credentials; there is no separate status-check operation.   - `ACTIVE` - the purchase intent is active and can be used.   - `COMPLETED` - the purchase intent has been fulfilled. Do not submit further transactions against it.   - `EXPIRED` - the intent is no longer usable. Create a new purchase intent.   - `CANCELLED` - the purchase intent was cancelled. Create a new purchase intent if the consumer still wants to make the purchase. 
     attr_accessor :status
 
     # List of pending events.
     attr_accessor :pending_events
-
-    # Name of the property related to the pending event.
-    attr_accessor :property_name
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -34,8 +31,7 @@ module CyberSource
         :'client_correlation_id' => :'clientCorrelationId',
         :'instruction_id' => :'instructionId',
         :'status' => :'status',
-        :'pending_events' => :'pendingEvents',
-        :'property_name' => :'propertyName'
+        :'pending_events' => :'pendingEvents'
       }
     end
 
@@ -45,8 +41,7 @@ module CyberSource
         :'client_correlation_id' => :'client_correlation_id',
         :'instruction_id' => :'instruction_id',
         :'status' => :'status',
-        :'pending_events' => :'pending_events',
-        :'property_name' => :'property_name'
+        :'pending_events' => :'pending_events'
       }
     end
 
@@ -56,8 +51,7 @@ module CyberSource
         :'client_correlation_id' => :'String',
         :'instruction_id' => :'String',
         :'status' => :'String',
-        :'pending_events' => :'Array<String>',
-        :'property_name' => :'String'
+        :'pending_events' => :'Array<String>'
       }
     end
 
@@ -85,10 +79,6 @@ module CyberSource
         if (value = attributes[:'pendingEvents']).is_a?(Array)
           self.pending_events = value
         end
-      end
-
-      if attributes.has_key?(:'propertyName')
-        self.property_name = attributes[:'propertyName']
       end
     end
 
@@ -118,8 +108,7 @@ module CyberSource
           client_correlation_id == o.client_correlation_id &&
           instruction_id == o.instruction_id &&
           status == o.status &&
-          pending_events == o.pending_events &&
-          property_name == o.property_name
+          pending_events == o.pending_events
     end
 
     # @see the `==` method
@@ -131,7 +120,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, instruction_id, status, pending_events, property_name].hash
+      [client_correlation_id, instruction_id, status, pending_events].hash
     end
 
     # Builds the object from hash

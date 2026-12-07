@@ -16,7 +16,7 @@ module CyberSource
     # Client Correlation Id used during the tokenization or during FIDO assertion.
     attr_accessor :client_correlation_id
 
-    # Purchase status.
+    # Not returned on a 200 response. A 200 response means the request succeeded; status values are returned only on a 202 response. 
     attr_accessor :status
 
     # Unique instruction identifier.

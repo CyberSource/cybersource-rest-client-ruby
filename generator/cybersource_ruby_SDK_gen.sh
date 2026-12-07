@@ -75,6 +75,11 @@ sed -i "s|cybersource_rest_client/models/ptsv1pullfundstransfer_processing_infor
 mv ../lib/cybersource_rest_client/models/unified_risk_post201_response_results_riskinsights_packages_transaction_insights_insights_warnings.rb ../lib/cybersource_rest_client/models/unified_risk_post201_response_transaction_insights_insights_warnings.rb
 sed -i "s|cybersource_rest_client/models/unified_risk_post201_response_results_riskinsights_packages_transaction_insights_insights_warnings|cybersource_rest_client/models/unified_risk_post201_response_transaction_insights_insights_warnings|g" ../lib/cybersource_rest_client.rb
 
+if [ -f ../lib/cybersource_rest_client/models/ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options.rb ]; then
+  mv ../lib/cybersource_rest_client/models/ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options.rb ../lib/cybersource_rest_client/models/clicktopay_network_dpa_transaction_options.rb
+  sed -i "s|cybersource_rest_client/models/ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options|cybersource_rest_client/models/clicktopay_network_dpa_transaction_options|g" ../lib/cybersource_rest_client.rb
+fi
+
 sed -i 's/$/\r/' ../lib/cybersource_rest_client.rb
 
 #set +v vecho off
@@ -134,6 +139,7 @@ git checkout spec/models/unauthorized_client_error_spec.rb
 git checkout spec/sensitive_logging_spec.rb
 git checkout spec/auth_jwe_utility_spec.rb
 git checkout spec/jwt_response_mle_claim_spec.rb
+git checkout spec/streaming_timeout_spec.rb
 git checkout spec/mle_request_encryption_spec.rb
 
 # replace hashValue fieldName to hash for supporting hash field name in request body

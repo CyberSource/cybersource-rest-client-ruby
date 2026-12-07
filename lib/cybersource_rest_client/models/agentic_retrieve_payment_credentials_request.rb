@@ -13,20 +13,23 @@ require 'date'
 
 module CyberSource
   class AgenticRetrievePaymentCredentialsRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :payment_information
 
-    # List of transaction data.
+    # (Required) List of transaction data.   For purchase intents created with Credentials for instruction, exactly one entry is accepted; sending more than one is rejected with HTTP 400. 
     attr_accessor :transaction_data
+
+    attr_accessor :agent
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'client_correlation_id' => :'clientCorrelationId',
         :'payment_information' => :'paymentInformation',
-        :'transaction_data' => :'transactionData'
+        :'transaction_data' => :'transactionData',
+        :'agent' => :'agent'
       }
     end
 
@@ -35,7 +38,8 @@ module CyberSource
       {
         :'client_correlation_id' => :'client_correlation_id',
         :'payment_information' => :'payment_information',
-        :'transaction_data' => :'transaction_data'
+        :'transaction_data' => :'transaction_data',
+        :'agent' => :'agent'
       }
     end
 
@@ -44,7 +48,8 @@ module CyberSource
       {
         :'client_correlation_id' => :'String',
         :'payment_information' => :'Iccv1tokensPaymentInformation',
-        :'transaction_data' => :'Array<Iccv1instructionsinstructionIdcredentialsTransactionData>'
+        :'transaction_data' => :'Array<Iccv1instructionsinstructionIdcredentialsTransactionData>',
+        :'agent' => :'Iccv1credentialsforinstructionAgent'
       }
     end
 
@@ -68,6 +73,10 @@ module CyberSource
         if (value = attributes[:'transactionData']).is_a?(Array)
           self.transaction_data = value
         end
+      end
+
+      if attributes.has_key?(:'agent')
+        self.agent = attributes[:'agent']
       end
     end
 
@@ -125,7 +134,8 @@ module CyberSource
       self.class == o.class &&
           client_correlation_id == o.client_correlation_id &&
           payment_information == o.payment_information &&
-          transaction_data == o.transaction_data
+          transaction_data == o.transaction_data &&
+          agent == o.agent
     end
 
     # @see the `==` method
@@ -137,7 +147,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, payment_information, transaction_data].hash
+      [client_correlation_id, payment_information, transaction_data, agent].hash
     end
 
     # Builds the object from hash

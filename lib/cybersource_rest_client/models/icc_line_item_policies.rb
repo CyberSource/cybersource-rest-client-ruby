@@ -14,24 +14,25 @@ require 'date'
 module CyberSource
   # Policies related to the item.
   class IccLineItemPolicies
-    # Any specific terms and conditions related to the sale, payment, use of the product.
+    # (Optional) Any specific terms and conditions related to the sale, payment, use of the product.
     attr_accessor :terms_and_conditions
 
-    # Any specific terms and conditions related to the cancellation of the order.
+    # (Optional) Any specific terms and conditions related to the cancellation of the order.
     attr_accessor :cancellation_policy
 
-    # Any specific terms and conditions related to the refund.
+    # (Optional) Any specific terms and conditions related to the refund.
     attr_accessor :refund_policy
 
-    # Any specific terms and conditions related to the dispute.
+    # (Optional) Any specific terms and conditions related to the dispute.
     attr_accessor :dispute_policy
 
-    # Any specific terms and conditions related to the shipping.
+    # (Optional) Any specific terms and conditions related to the shipping.
     attr_accessor :shipping_policy
 
-    # Any specific terms and conditions related to the discount.
+    # (Optional) Any specific terms and conditions related to the discount.
     attr_accessor :discount_and_promotions
 
+    # (Optional)
     attr_accessor :property_name
 
     # Attribute mapping from ruby-style variable name to JSON key.

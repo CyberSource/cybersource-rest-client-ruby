@@ -19,11 +19,15 @@ module CyberSource
     # Postal code for the address from which the goods are shipped, which is used to establish nexus.  The default is the postal code associated with your CyberSource account.  The postal code must consist of 5 to 9 digits.  When the billing country is the U.S., the 9-digit postal code must follow this format:  `[5 digits][dash][4 digits]`  Example 12345-6789  When the billing country is Canada, the 6-digit postal code must follow this format:  `[alpha][numeric][alpha][space] [numeric][alpha][numeric]`  Example A1B 2C3  This field is frequently used for Level II and Level III transactions. 
     attr_accessor :ship_from_postal_code
 
+    # Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. 
+    attr_accessor :shipping_preference
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'shipping_method' => :'shippingMethod',
-        :'ship_from_postal_code' => :'shipFromPostalCode'
+        :'ship_from_postal_code' => :'shipFromPostalCode',
+        :'shipping_preference' => :'shippingPreference'
       }
     end
 
@@ -31,7 +35,8 @@ module CyberSource
     def self.json_map
       {
         :'shipping_method' => :'shipping_method',
-        :'ship_from_postal_code' => :'ship_from_postal_code'
+        :'ship_from_postal_code' => :'ship_from_postal_code',
+        :'shipping_preference' => :'shipping_preference'
       }
     end
 
@@ -39,7 +44,8 @@ module CyberSource
     def self.swagger_types
       {
         :'shipping_method' => :'String',
-        :'ship_from_postal_code' => :'String'
+        :'ship_from_postal_code' => :'String',
+        :'shipping_preference' => :'String'
       }
     end
 
@@ -57,6 +63,10 @@ module CyberSource
 
       if attributes.has_key?(:'shipFromPostalCode')
         self.ship_from_postal_code = attributes[:'shipFromPostalCode']
+      end
+
+      if attributes.has_key?(:'shippingPreference')
+        self.shipping_preference = attributes[:'shippingPreference']
       end
     end
 
@@ -91,7 +101,8 @@ module CyberSource
       return true if self.equal?(o)
       self.class == o.class &&
           shipping_method == o.shipping_method &&
-          ship_from_postal_code == o.ship_from_postal_code
+          ship_from_postal_code == o.ship_from_postal_code &&
+          shipping_preference == o.shipping_preference
     end
 
     # @see the `==` method
@@ -103,7 +114,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [shipping_method, ship_from_postal_code].hash
+      [shipping_method, ship_from_postal_code, shipping_preference].hash
     end
 
     # Builds the object from hash

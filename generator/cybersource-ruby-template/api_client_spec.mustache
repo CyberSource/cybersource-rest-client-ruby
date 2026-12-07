@@ -66,18 +66,69 @@ describe {{moduleName}}::ApiClient do
     let(:config) { {{moduleName}}::Configuration.new }
     let(:api_client) { {{moduleName}}::ApiClient.new(config) }
 
-    it 'defaults to 0' do
-      expect({{moduleName}}::Configuration.default.timeout).to eq(0)
-      expect(config.timeout).to eq(0)
+    it 'defaults to 12' do
+      expect({{moduleName}}::Configuration.default.timeout).to eq(12)
+      expect(config.timeout).to eq(12)
 
       request = api_client.build_request(:get, '/test')
-      expect(request.options[:timeout]).to eq(0)
+      expect(request.options[:timeout]).to eq(12)
     end
 
     it 'can be customized' do
       config.timeout = 100
       request = api_client.build_request(:get, '/test')
       expect(request.options[:timeout]).to eq(100)
+    end
+
+    context 'streaming APIs' do
+      it 'sets timeout to 0 for application/xml Accept header' do
+        config.timeout = 50
+        header_params = { 'Accept' => 'application/xml' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(0)
+      end
+
+      it 'sets timeout to 0 for text/csv Accept header' do
+        config.timeout = 50
+        header_params = { 'Accept' => 'text/csv' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(0)
+      end
+
+      it 'sets timeout to 0 for mixed Accept header containing application/xml' do
+        config.timeout = 50
+        header_params = { 'Accept' => 'application/xml, text/plain' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(0)
+      end
+
+      it 'sets timeout to 0 for mixed Accept header containing text/csv' do
+        config.timeout = 50
+        header_params = { 'Accept' => 'application/json, text/csv' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(0)
+      end
+
+      it 'uses default timeout for non-streaming Accept headers' do
+        config.timeout = 50
+        header_params = { 'Accept' => 'application/json' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(50)
+      end
+
+      it 'uses default timeout when Accept header is missing' do
+        config.timeout = 50
+        header_params = {}
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(50)
+      end
+
+      it 'uses default timeout for non-streaming content types' do
+        config.timeout = 75
+        header_params = { 'Accept' => 'application/octet-stream' }
+        request = api_client.build_request(:get, '/test', header_params: header_params)
+        expect(request.options[:timeout]).to eq(75)
+      end
     end
   end
 

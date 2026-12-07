@@ -12,30 +12,30 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Consumer billing information.  Required during card enrollment to identify the cardholder.
+  # Consumer billing information.  Required during card enrollment to identify the cardholder. Only accepted on Enroll a card; the purchase-intent operations do not accept billTo.
   class Iccv1tokensBillTo
-    # Consumer-provided first name.
+    # (Optional) Consumer-provided first name.
     attr_accessor :first_name
 
-    # Consumer-provided last name.
+    # (Optional) Consumer-provided last name.
     attr_accessor :last_name
 
-    # Consumer-provided full name.
+    # (Optional) Consumer-provided full name.
     attr_accessor :full_name
 
-    # Consumer-provided email address.
+    # (Optional) Consumer-provided email address.
     attr_accessor :email
 
-    # Phone number country code as defined by the International Telecommunication Union.
+    # (Required) Phone number country code as defined by the International Telecommunication Union.
     attr_accessor :country_calling_code
 
-    # Phone number without country code.
+    # (Required) Phone number without country code.
     attr_accessor :phone_number
 
-    # Indicates that the phone number provided is not capable of receiving text messages.
+    # (Optional) Indicates that the phone number provided is not capable of receiving text messages.
     attr_accessor :number_is_voice_only
 
-    # Consumer-provided country code. ISO 3166-1 alpha-2 country code.
+    # (Required) Consumer-provided country code. ISO 3166-1 alpha-2 country code.
     attr_accessor :country
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -15,24 +15,29 @@ module CyberSource
   class Ucv1sessionsDataPaymentInformation
     attr_accessor :card
 
+    attr_accessor :e_wallet
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'card' => :'card'
+        :'card' => :'card',
+        :'e_wallet' => :'eWallet'
       }
     end
 
     # Attribute mapping from JSON key to ruby-style variable name.
     def self.json_map
       {
-        :'card' => :'card'
+        :'card' => :'card',
+        :'e_wallet' => :'e_wallet'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'card' => :'Ucv1sessionsDataPaymentInformationCard'
+        :'card' => :'Ucv1sessionsDataPaymentInformationCard',
+        :'e_wallet' => :'Upv1capturecontextsDataPaymentInformationEWallet'
       }
     end
 
@@ -46,6 +51,10 @@ module CyberSource
 
       if attributes.has_key?(:'card')
         self.card = attributes[:'card']
+      end
+
+      if attributes.has_key?(:'eWallet')
+        self.e_wallet = attributes[:'eWallet']
       end
     end
 
@@ -67,7 +76,8 @@ module CyberSource
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          card == o.card
+          card == o.card &&
+          e_wallet == o.e_wallet
     end
 
     # @see the `==` method
@@ -79,7 +89,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [card].hash
+      [card, e_wallet].hash
     end
 
     # Builds the object from hash

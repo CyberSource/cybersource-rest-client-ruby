@@ -12,23 +12,26 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Merchant Information data
+  # (Optional) Merchant Information data
   class Iccv1instructionsinstructionIdconfirmationsMerchantInformation
-    # Reference identifier of the Merchant
+    # (Optional) Reference identifier of the Merchant
     attr_accessor :merchant_id
 
-    # Merchant name
+    # (Optional) Merchant name
     attr_accessor :merchant_name
 
-    # Merchant Category Code (MCC). Describes the merchant's type of business, product or service
+    # (Optional) Merchant Category Code (MCC). Describes the merchant's type of business, product or service. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :category_code
+
+    attr_accessor :merchant_descriptor
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'merchant_id' => :'merchantId',
         :'merchant_name' => :'merchantName',
-        :'category_code' => :'categoryCode'
+        :'category_code' => :'categoryCode',
+        :'merchant_descriptor' => :'merchantDescriptor'
       }
     end
 
@@ -37,7 +40,8 @@ module CyberSource
       {
         :'merchant_id' => :'merchant_id',
         :'merchant_name' => :'merchant_name',
-        :'category_code' => :'category_code'
+        :'category_code' => :'category_code',
+        :'merchant_descriptor' => :'merchant_descriptor'
       }
     end
 
@@ -46,7 +50,8 @@ module CyberSource
       {
         :'merchant_id' => :'String',
         :'merchant_name' => :'String',
-        :'category_code' => :'String'
+        :'category_code' => :'String',
+        :'merchant_descriptor' => :'Iccv1instructionsinstructionIdconfirmationsMerchantInformationMerchantDescriptor'
       }
     end
 
@@ -68,6 +73,10 @@ module CyberSource
 
       if attributes.has_key?(:'categoryCode')
         self.category_code = attributes[:'categoryCode']
+      end
+
+      if attributes.has_key?(:'merchantDescriptor')
+        self.merchant_descriptor = attributes[:'merchantDescriptor']
       end
     end
 
@@ -136,7 +145,8 @@ module CyberSource
       self.class == o.class &&
           merchant_id == o.merchant_id &&
           merchant_name == o.merchant_name &&
-          category_code == o.category_code
+          category_code == o.category_code &&
+          merchant_descriptor == o.merchant_descriptor
     end
 
     # @see the `==` method
@@ -148,7 +158,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [merchant_id, merchant_name, category_code].hash
+      [merchant_id, merchant_name, category_code, merchant_descriptor].hash
     end
 
     # Builds the object from hash

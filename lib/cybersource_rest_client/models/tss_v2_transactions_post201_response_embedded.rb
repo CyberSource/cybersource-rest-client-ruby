@@ -33,7 +33,7 @@ module CyberSource
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'transaction_summaries' => :'Array<TssV2TransactionsPost201ResponseEmbeddedTransactionSummaries>'
+        :'transaction_summaries' => :'Array<TransactionSummaries>'
       }
     end
 

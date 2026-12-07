@@ -15,6 +15,12 @@ module CyberSource
   class Iccv1instructionsinstructionIdconfirmationsConfirmationData
     attr_accessor :client_reference_information
 
+    # (Conditional) Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
+    attr_accessor :mandate_reference_data
+
+    # (Optional) For purchase intents created with Credentials for instruction only. Order and shipping data in JWE form; decrypted only in the event of a dispute. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; send it when you want the order and shipping details kept on record for dispute resolution.
+    attr_accessor :encrypted_purchase_data
+
     attr_accessor :order_information
 
     attr_accessor :merchant_information
@@ -25,6 +31,8 @@ module CyberSource
     def self.attribute_map
       {
         :'client_reference_information' => :'clientReferenceInformation',
+        :'mandate_reference_data' => :'mandateReferenceData',
+        :'encrypted_purchase_data' => :'encryptedPurchaseData',
         :'order_information' => :'orderInformation',
         :'merchant_information' => :'merchantInformation',
         :'processor_information' => :'processorInformation'
@@ -35,6 +43,8 @@ module CyberSource
     def self.json_map
       {
         :'client_reference_information' => :'client_reference_information',
+        :'mandate_reference_data' => :'mandate_reference_data',
+        :'encrypted_purchase_data' => :'encrypted_purchase_data',
         :'order_information' => :'order_information',
         :'merchant_information' => :'merchant_information',
         :'processor_information' => :'processor_information'
@@ -45,6 +55,8 @@ module CyberSource
     def self.swagger_types
       {
         :'client_reference_information' => :'Iccv1instructionsinstructionIdcredentialsClientReferenceInformation',
+        :'mandate_reference_data' => :'Array<Iccv1instructionsinstructionIdconfirmationsMandateReferenceData>',
+        :'encrypted_purchase_data' => :'String',
         :'order_information' => :'Iccv1instructionsinstructionIdconfirmationsOrderInformation',
         :'merchant_information' => :'Iccv1instructionsinstructionIdconfirmationsMerchantInformation',
         :'processor_information' => :'Iccv1instructionsinstructionIdconfirmationsProcessorInformation'
@@ -61,6 +73,16 @@ module CyberSource
 
       if attributes.has_key?(:'clientReferenceInformation')
         self.client_reference_information = attributes[:'clientReferenceInformation']
+      end
+
+      if attributes.has_key?(:'mandateReferenceData')
+        if (value = attributes[:'mandateReferenceData']).is_a?(Array)
+          self.mandate_reference_data = value
+        end
+      end
+
+      if attributes.has_key?(:'encryptedPurchaseData')
+        self.encrypted_purchase_data = attributes[:'encryptedPurchaseData']
       end
 
       if attributes.has_key?(:'orderInformation')
@@ -99,12 +121,20 @@ module CyberSource
       true
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] encrypted_purchase_data Value to be assigned
+    def encrypted_purchase_data=(encrypted_purchase_data)
+      @encrypted_purchase_data = encrypted_purchase_data
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           client_reference_information == o.client_reference_information &&
+          mandate_reference_data == o.mandate_reference_data &&
+          encrypted_purchase_data == o.encrypted_purchase_data &&
           order_information == o.order_information &&
           merchant_information == o.merchant_information &&
           processor_information == o.processor_information
@@ -119,7 +149,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_reference_information, order_information, merchant_information, processor_information].hash
+      [client_reference_information, mandate_reference_data, encrypted_purchase_data, order_information, merchant_information, processor_information].hash
     end
 
     # Builds the object from hash

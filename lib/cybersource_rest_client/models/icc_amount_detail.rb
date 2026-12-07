@@ -14,22 +14,22 @@ require 'date'
 module CyberSource
   # Amount Detail data. Breaks down the total transaction amount into components.
   class IccAmountDetail
-    # The final amount that the customer needs to pay or paid.
+    # (Required) The final amount that the customer needs to pay or paid.
     attr_accessor :total_amount
 
     # (Conditional) ISO 4217 currency code. Currency in which the transactionAmount, subTotal, tax, Shipping& handling or discount amount is expressed. Conditionality - Required when either transactionAmount, subTotal, tax, Shipping& handling or discount amount is present. 
     attr_accessor :currency
 
-    # The total transaction amount before any taxes or discounts are applied.
+    # (Optional) The total transaction amount before any taxes or discounts are applied.
     attr_accessor :sub_total_amount
 
-    # The total discount amount applied to the transaction.
+    # (Optional) The total discount amount applied to the transaction.
     attr_accessor :discount_amount
 
-    # The total shipping and handling cost(amount) applied to the transaction.
+    # (Optional) The total shipping and handling cost(amount) applied to the transaction.
     attr_accessor :shipping_amount
 
-    # The total shipping and handling cost(amount) applied to the transaction.
+    # (Optional) The total shipping and handling cost(amount) applied to the transaction.
     attr_accessor :handling_amount
 
     # Attribute mapping from ruby-style variable name to JSON key.

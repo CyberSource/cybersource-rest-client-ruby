@@ -13,47 +13,50 @@ require 'date'
 
 module CyberSource
   class InlineResponse4004
-    attr_accessor :correlation_id
+    # Time verification was requested  Format: `YYYY-MM-DDThhmmssZ`, where: - `T`:  Separates the date and the time - `Z`:  Indicates Coordinated Universal Time (UTC), also known as Greenwich Mean Time (GMT)  Example:  `2020-01-11T224757Z` equals January 11, 2020, at 22:47:57 (10:47:57 p.m.) 
+    attr_accessor :submit_time_utc
 
-    attr_accessor :details
+    # Possible values:   - `INVALID_REQUEST` 
+    attr_accessor :status
 
-    attr_accessor :information_link
-
+    # The detail message related to the status and reason
     attr_accessor :message
 
-    # Possible values: - INVALID_APIKEY - INVALID_SHIPPING_INPUT_PARAMS - CAPTURE_CONTEXT_INVALID - CAPTURE_CONTEXT_EXPIRED - SDK_XHR_ERROR - UNIFIEDPAYMENTS_VALIDATION_PARAMS - UNIFIEDPAYMENTS_VALIDATION_FIELDS - UNIFIEDPAYMENT_PAYMENT_PARAMITERS - CREATE_TOKEN_TIMEOUT - CREATE_TOKEN_XHR_ERROR - SHOW_LOAD_CONTAINER_SELECTOR - SHOW_LOAD_INVALID_CONTAINER - SHOW_TOKEN_TIMEOUT - SHOW_TOKEN_XHR_ERROR - SHOW_PAYMENT_TIMEOUT
+    # The reason of the status.  Possible values:   - `INVALID_REQUEST` 
     attr_accessor :reason
+
+    attr_accessor :details
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'correlation_id' => :'correlationId',
-        :'details' => :'details',
-        :'information_link' => :'informationLink',
+        :'submit_time_utc' => :'submitTimeUtc',
+        :'status' => :'status',
         :'message' => :'message',
-        :'reason' => :'reason'
+        :'reason' => :'reason',
+        :'details' => :'details'
       }
     end
 
     # Attribute mapping from JSON key to ruby-style variable name.
     def self.json_map
       {
-        :'correlation_id' => :'correlation_id',
-        :'details' => :'details',
-        :'information_link' => :'information_link',
+        :'submit_time_utc' => :'submit_time_utc',
+        :'status' => :'status',
         :'message' => :'message',
-        :'reason' => :'reason'
+        :'reason' => :'reason',
+        :'details' => :'details'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'correlation_id' => :'String',
-        :'details' => :'Array<Flex400ErrorResponseDetails>',
-        :'information_link' => :'String',
+        :'submit_time_utc' => :'String',
+        :'status' => :'String',
         :'message' => :'String',
-        :'reason' => :'String'
+        :'reason' => :'String',
+        :'details' => :'Array<InlineResponse4004Details>'
       }
     end
 
@@ -65,18 +68,12 @@ module CyberSource
       # convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h| h[k.to_sym] = v }
 
-      if attributes.has_key?(:'correlationId')
-        self.correlation_id = attributes[:'correlationId']
+      if attributes.has_key?(:'submitTimeUtc')
+        self.submit_time_utc = attributes[:'submitTimeUtc']
       end
 
-      if attributes.has_key?(:'details')
-        if (value = attributes[:'details']).is_a?(Array)
-          self.details = value
-        end
-      end
-
-      if attributes.has_key?(:'informationLink')
-        self.information_link = attributes[:'informationLink']
+      if attributes.has_key?(:'status')
+        self.status = attributes[:'status']
       end
 
       if attributes.has_key?(:'message')
@@ -86,28 +83,24 @@ module CyberSource
       if attributes.has_key?(:'reason')
         self.reason = attributes[:'reason']
       end
+
+      if attributes.has_key?(:'details')
+        if (value = attributes[:'details']).is_a?(Array)
+          self.details = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @message.nil?
-        invalid_properties.push('invalid value for "message", message cannot be nil.')
-      end
-
-      if @reason.nil?
-        invalid_properties.push('invalid value for "reason", reason cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @message.nil?
-      return false if @reason.nil?
       true
     end
 
@@ -116,11 +109,11 @@ module CyberSource
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          correlation_id == o.correlation_id &&
-          details == o.details &&
-          information_link == o.information_link &&
+          submit_time_utc == o.submit_time_utc &&
+          status == o.status &&
           message == o.message &&
-          reason == o.reason
+          reason == o.reason &&
+          details == o.details
     end
 
     # @see the `==` method
@@ -132,7 +125,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [correlation_id, details, information_link, message, reason].hash
+      [submit_time_utc, status, message, reason, details].hash
     end
 
     # Builds the object from hash

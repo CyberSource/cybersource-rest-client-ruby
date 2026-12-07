@@ -154,12 +154,14 @@ module CyberSource
         @config.key_file = File.join(@merchantconfig.clientCertDirectory, @merchantconfig.privateKey)
       end
 
+      is_streaming = header_params['Accept']&.include?('application/xml') || header_params['Accept']&.include?('text/csv')
+
       req_opts = {
         :method => http_method,
         :headers => header_params,
         :params => query_params,
         :params_encoding => @config.params_encoding,
-        :timeout => @config.timeout,
+        :timeout => is_streaming ? 0 : @config.timeout,
         :ssl_verifypeer => @config.verify_ssl,
         :ssl_verifyhost => _verify_ssl_host,
         :sslcert => @config.cert_file,

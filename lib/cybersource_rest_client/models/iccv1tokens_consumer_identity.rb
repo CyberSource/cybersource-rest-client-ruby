@@ -12,18 +12,18 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Consumer Identity data. Identifies the consumer using an email address or phone number.
+  # Consumer Identity data. Identifies the consumer by email address, phone number, or user name when enrolling a card (Enroll a card, inline enrollment in Autofill transaction, or Credentials for instruction). Not accepted on Initiate, Update, or Cancel a purchase intent.
   class Iccv1tokensConsumerIdentity
-    # Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER` 
+    # (Required) Type of Consumer Identity transmitted or collected.   Possible values:     - `EMAIL_ADDRESS`   - `MOBILE_PHONE_NUMBER`   - `USER_NAME` 
     attr_accessor :identity_type
 
-    # Consumer Identity value that corresponds to the Consumer Identity Type.
+    # (Required) Consumer Identity value that corresponds to the Consumer Identity Type.
     attr_accessor :identity_value
 
-    # Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) 
+    # (Optional) Identity provider of the Consumer Identity.   Possible values:     - `VISA`   - `PARTNER` (Default) 
     attr_accessor :identity_provider
 
-    # Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
+    # (Optional) Domain Name/URL(iss) of the Identity provider of the Consumer Identity.
     attr_accessor :identity_provider_url
 
     # Attribute mapping from ruby-style variable name to JSON key.

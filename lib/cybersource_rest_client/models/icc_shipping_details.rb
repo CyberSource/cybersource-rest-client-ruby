@@ -12,9 +12,9 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Shipping Details data.
+  # (Optional) Ignored for purchase intents created with Credentials for instruction.
   class IccShippingDetails
-    # Method of shipping (e.g., Standard, Express)
+    # (Optional) Method of shipping (e.g., Standard, Express)
     attr_accessor :shipping_method
 
     # Attribute mapping from ruby-style variable name to JSON key.

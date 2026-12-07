@@ -14,13 +14,13 @@ require 'date'
 module CyberSource
   # Authenticated Identities data. Contains the identity assertion from the authentication provider.
   class Iccv1tokensAuthenticatedIdentities
-    # Data related to the authenticated identity.
+    # (Optional) Data related to the authenticated identity.
     attr_accessor :data
 
-    # Provider of the authenticated identity.
+    # (Optional) Provider of the authenticated identity.
     attr_accessor :provider
 
-    # This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
+    # (Required) This is a distinctive and non-transparent identifier provided by VISA for correlation purposes in the previous, related API.   Field Mapping when authenticationMethodType is 'FIDO2':     - On Success: FidoResponse.identifier   - On Error: AuthContext.identifier 
     attr_accessor :id
 
     # Attribute mapping from ruby-style variable name to JSON key.

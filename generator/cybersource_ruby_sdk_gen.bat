@@ -108,6 +108,10 @@ powershell -Command "(Get-Content ..\lib\cybersource_rest_client.rb) | ForEach-O
 
 powershell -Command "(Get-Content ..\lib\cybersource_rest_client.rb) | ForEach-Object { $_ -replace 'cybersource_rest_client/models/risk_v1_address_verifications_post201_response_address_verification_information_standard_address_address1', 'cybersource_rest_client/models/risk_v1_address_verifications_post201_response_address1' } | Set-Content ..\lib\cybersource_rest_client.rb"
 
+powershell -Command "if (Test-Path ..\lib\cybersource_rest_client\models\ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options.rb) { rename-item -Path ..\lib\cybersource_rest_client\models\ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options.rb -newname clicktopay_network_dpa_transaction_options.rb }"
+
+powershell -Command "(Get-Content ..\lib\cybersource_rest_client.rb) | ForEach-Object { $_ -replace 'cybersource_rest_client/models/ucv1sessions_payment_configurations_clicktopay_network_configurations_additional_properties_dpa_transaction_options', 'cybersource_rest_client/models/clicktopay_network_dpa_transaction_options' } | Set-Content ..\lib\cybersource_rest_client.rb"
+
 REM @echo off
 @setlocal enableextensions enabledelayedexpansion
 
@@ -154,9 +158,10 @@ git checkout spec\models\bad_request_error_spec.rb
 git checkout spec\models\create_access_token_request_spec.rb
 git checkout spec\models\resource_not_found_error_spec.rb
 git checkout spec\models\unauthorized_client_error_spec.rb
-git checkout spec/sensitive_logging_spec.rb
-git checkout spec/auth_jwe_utility_spec.rb
+git checkout spec\sensitive_logging_spec.rb
+git checkout spec\auth_jwe_utility_spec.rb
 git checkout spec\jwt_response_mle_claim_spec.rb
+git checkout spec\streaming_timeout_spec.rb
 git checkout spec\mle_request_encryption_spec.rb
 
 pause

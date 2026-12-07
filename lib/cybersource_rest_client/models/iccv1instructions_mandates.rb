@@ -14,29 +14,29 @@ require 'date'
 module CyberSource
   # Mandate data. Defines the consumer's spending authorization for a purchase intent, including merchant preferences, amount limits, and product details.
   class Iccv1instructionsMandates
-    # Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted. 
+    # (Required) Unique identifier with in the context of a purchase-intent for the mandate.   Assigned by Partner. Id shall not be reused when a mandate is updated/deleted.   The service does not check for reuse, so your integration must generate a new mandateId for each new or changed mandate. 
     attr_accessor :mandate_id
 
-    # User merchant preference.
+    # (Optional) User merchant preference.
     attr_accessor :preferred_merchant_name
 
-    # Merchant category Description.
+    # (Optional) Merchant category Description.
     attr_accessor :merchant_category
 
-    # Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"
+    # (Optional) Merchant category Code. Once it is checked, it has to be valid merchant category code. Ex:\" 5311\"
     attr_accessor :merchant_category_code
 
     attr_accessor :decline_threshold
 
     attr_accessor :recurring_payment_information
 
-    # UTC time in Unix epoch format.
+    # (Required) UTC time in Unix epoch seconds, maximum 12 characters. The maximum allowed duration varies by region.   Must be a future time when you initiate or update a purchase intent. If it is in the past, the request is rejected with HTTP 400 and the message \"effectiveUntilTime must be a future time\"; send a future value and retry.   Once this time passes, retrieving payment credentials for the purchase intent returns a DECLINED status; create a new purchase intent. 
     attr_accessor :effective_until_time
 
-    # Quantity of the product.
+    # (Optional) Quantity of the product.
     attr_accessor :quantity
 
-    # Description of the product.
+    # (Required) Description of the product.
     attr_accessor :description
 
     # Attribute mapping from ruby-style variable name to JSON key.

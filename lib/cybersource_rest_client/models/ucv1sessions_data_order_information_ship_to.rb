@@ -52,6 +52,9 @@ module CyberSource
     # Email of the recipient.
     attr_accessor :email
 
+    # Shipping method for the product. Possible values: - lowcost: Lowest-cost service - sameday: Courier or same-day service - oneday: Next-day or overnight service - twoday: Two-day service - threeday: Three-day service - pickup: Store pick-up - other: Other shipping method - none: No shipping method because product is a service or subscription<br><br>  Required for American Express SafeKey (U.S.).<br><br>  Optional field. 
+    attr_accessor :method
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -67,7 +70,8 @@ module CyberSource
         :'postal_code' => :'postalCode',
         :'first_name' => :'firstName',
         :'last_name' => :'lastName',
-        :'email' => :'email'
+        :'email' => :'email',
+        :'method' => :'method'
       }
     end
 
@@ -86,7 +90,8 @@ module CyberSource
         :'postal_code' => :'postal_code',
         :'first_name' => :'first_name',
         :'last_name' => :'last_name',
-        :'email' => :'email'
+        :'email' => :'email',
+        :'method' => :'method'
       }
     end
 
@@ -105,7 +110,8 @@ module CyberSource
         :'postal_code' => :'String',
         :'first_name' => :'String',
         :'last_name' => :'String',
-        :'email' => :'String'
+        :'email' => :'String',
+        :'method' => :'String'
       }
     end
 
@@ -167,6 +173,10 @@ module CyberSource
 
       if attributes.has_key?(:'email')
         self.email = attributes[:'email']
+      end
+
+      if attributes.has_key?(:'method')
+        self.method = attributes[:'method']
       end
     end
 
@@ -249,6 +259,12 @@ module CyberSource
       @email = email
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] method Value to be assigned
+    def method=(method)
+      @method = method
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -266,7 +282,8 @@ module CyberSource
           postal_code == o.postal_code &&
           first_name == o.first_name &&
           last_name == o.last_name &&
-          email == o.email
+          email == o.email &&
+          method == o.method
     end
 
     # @see the `==` method
@@ -278,7 +295,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [address1, address2, address3, address4, administrative_area, building_number, country, district, locality, postal_code, first_name, last_name, email].hash
+      [address1, address2, address3, address4, administrative_area, building_number, country, district, locality, postal_code, first_name, last_name, email, method].hash
     end
 
     # Builds the object from hash

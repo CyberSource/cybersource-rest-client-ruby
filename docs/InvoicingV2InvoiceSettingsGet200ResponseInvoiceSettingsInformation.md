@@ -19,6 +19,6 @@ Name | Type | Description | Notes
 **enable_merchant_email_notifications** | **BOOLEAN** | Whether you would like to receive payment notification for successful transaction | [optional] [default to false]
 **merchant_email** | **String** | The merchant&#39;s email address for receiving payment notifications. | [optional] 
 **custom_labels** | [**Array&lt;InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels&gt;**](InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels.md) | A list of custom labels that allows you to override (rename) default field names and control the visibility of specific fields on invoices and items. If the list is empty, the labels will not be overwritten.  | [optional] 
-**custom_redirect_urls** | [**InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationCustomRedirectUrls**](InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationCustomRedirectUrls.md) |  | [optional] 
+**custom_redirect_urls** | [**InvoiceSettingsInformationCustomRedirectUrls**](InvoiceSettingsInformationCustomRedirectUrls.md) |  | [optional] 
 
 

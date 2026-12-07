@@ -3,10 +3,10 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** | Unique identifier for the consent. | 
-**type** | **String** | Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  | 
-**source** | **String** | Source of the consent. | 
-**accepted_time** | **String** | Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. | 
-**effective_until** | **String** | Date and time until which the consent remains effective. UTC time in Unix epoch format. | 
+**id** | **String** | (Required) Unique identifier for the consent. | 
+**type** | **String** | (Required) Type of the consent.   Possible value:     - &#x60;PERSONALIZATION&#x60;  | 
+**source** | **String** | (Required) Source of the consent. | 
+**accepted_time** | **String** | (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format. | 
+**effective_until** | **String** | (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format. | 
 
 

@@ -13,7 +13,7 @@ require 'date'
 
 module CyberSource
   class Iccv1instructionsinstructionIdcredentialsMandateReferenceData
-    # (Conditional) Unique Mandate identifier associated with the Transaction.
+    # (Conditional) Unique Mandate identifier associated with the Transaction. For purchase intents created with Credentials for instruction, must reference a mandate from the original instruction.
     attr_accessor :mandate_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
