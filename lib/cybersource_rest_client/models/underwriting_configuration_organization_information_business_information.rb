@@ -164,7 +164,7 @@ module CyberSource
         :'business_contact' => :'UnderwritingConfigurationOrganizationInformationBusinessInformationBusinessContact',
         :'business_details' => :'UnderwritingConfigurationBusinessDetails',
         :'owner_information' => :'Array<UnderwritingConfigurationOwnerInformation>',
-        :'director_information' => :'Array<UnderwritingConfigurationOrganizationInformationBusinessInformationDirectorInformation>'
+        :'director_information' => :'Array<UnderwritingConfigurationDirectorInformation>'
       }
     end
 

@@ -16,6 +16,9 @@ module CyberSource
     # Your identifier for the customer.  When a subscription or customer profile is being created, the maximum length for this field for most processors is 30. Otherwise, the maximum length is 100.  #### Comercio Latino For recurring payments in Mexico, the value is the customer's contract number. Note Before you request the authorization, you must inform the issuer of the customer contract numbers that will be used for recurring transactions.  #### Worldpay VAP For a follow-on credit with Worldpay VAP, CyberSource checks the following locations, in the order given, for a customer account ID value and uses the first value it finds: 1. `customer_account_id` value in the follow-on credit request 2. Customer account ID value that was used for the capture that is being credited 3. Customer account ID value that was used for the original authorization If a customer account ID value cannot be found in any of these locations, then no value is used. 
     attr_accessor :merchant_customer_id
 
+    # Your identifier for the customer, used to identify the customer account associated with the transaction. 
+    attr_accessor :customer_account_id
+
     # Customer's government-assigned tax identification number.  #### Tax Calculation Optional for international and value added taxes only. Not applicable to U.S. and Canadian taxes. 
     attr_accessor :vat_registration_number
 
@@ -34,6 +37,7 @@ module CyberSource
     def self.attribute_map
       {
         :'merchant_customer_id' => :'merchantCustomerId',
+        :'customer_account_id' => :'customerAccountId',
         :'vat_registration_number' => :'vatRegistrationNumber',
         :'date_of_birth' => :'dateOfBirth',
         :'gender' => :'gender',
@@ -46,6 +50,7 @@ module CyberSource
     def self.json_map
       {
         :'merchant_customer_id' => :'merchant_customer_id',
+        :'customer_account_id' => :'customer_account_id',
         :'vat_registration_number' => :'vat_registration_number',
         :'date_of_birth' => :'date_of_birth',
         :'gender' => :'gender',
@@ -58,6 +63,7 @@ module CyberSource
     def self.swagger_types
       {
         :'merchant_customer_id' => :'String',
+        :'customer_account_id' => :'String',
         :'vat_registration_number' => :'String',
         :'date_of_birth' => :'String',
         :'gender' => :'String',
@@ -76,6 +82,10 @@ module CyberSource
 
       if attributes.has_key?(:'merchantCustomerId')
         self.merchant_customer_id = attributes[:'merchantCustomerId']
+      end
+
+      if attributes.has_key?(:'customerAccountId')
+        self.customer_account_id = attributes[:'customerAccountId']
       end
 
       if attributes.has_key?(:'vatRegistrationNumber')
@@ -121,6 +131,12 @@ module CyberSource
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] customer_account_id Value to be assigned
+    def customer_account_id=(customer_account_id)
+      @customer_account_id = customer_account_id
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] vat_registration_number Value to be assigned
     def vat_registration_number=(vat_registration_number)
       @vat_registration_number = vat_registration_number
@@ -150,6 +166,7 @@ module CyberSource
       return true if self.equal?(o)
       self.class == o.class &&
           merchant_customer_id == o.merchant_customer_id &&
+          customer_account_id == o.customer_account_id &&
           vat_registration_number == o.vat_registration_number &&
           date_of_birth == o.date_of_birth &&
           gender == o.gender &&
@@ -166,7 +183,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [merchant_customer_id, vat_registration_number, date_of_birth, gender, language, personal_identification].hash
+      [merchant_customer_id, customer_account_id, vat_registration_number, date_of_birth, gender, language, personal_identification].hash
     end
 
     # Builds the object from hash

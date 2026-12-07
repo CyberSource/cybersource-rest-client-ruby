@@ -42,7 +42,7 @@ module CyberSource
     def self.swagger_types
       {
         :'parent_profile_id' => :'String',
-        :'vault' => :'CommerceSolutionsProductsTokenManagementConfigurationInformationConfigurationsVault',
+        :'vault' => :'TokenManagementConfigurationInformationConfigurationsVault',
         :'network_token_enrollment' => :'NetworkTokenEnrollment'
       }
     end

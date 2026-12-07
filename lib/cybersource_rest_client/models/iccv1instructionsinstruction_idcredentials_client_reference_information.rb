@@ -14,7 +14,7 @@ require 'date'
 module CyberSource
   # Client reference information.
   class Iccv1instructionsinstructionIdcredentialsClientReferenceInformation
-    # A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
+    # (Required) A distinct identifier for this order/line item. This ID will act as a reference to connect this line item with payment details,  payment transactions, and confirmation events. 
     attr_accessor :code
 
     # Attribute mapping from ruby-style variable name to JSON key.

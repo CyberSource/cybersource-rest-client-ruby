@@ -12,9 +12,9 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Customer data.
+  # (Conditional) Customer data. At least one of customer, paymentInstrument, instrumentIdentifier, or tokenizedCard must be provided.
   class Iccv1tokensPaymentInformationCustomer
-    # Unique identifier for the Customer token used in the transaction.
+    # (Optional) Unique identifier for the Customer token used in the transaction.
     attr_accessor :id
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -12,11 +12,12 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
+  # (Optional)
   class IccPaymentInstrumentVerificationResults
-    # Cvv2 verification result
+    # (Optional) Cvv2 verification result
     attr_accessor :cvv2_verification_code
 
-    # Address verification result
+    # (Optional) Address verification result
     attr_accessor :address_verification_code
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -15,27 +15,28 @@ module CyberSource
   class Iccv1instructionsinstructionIdcredentialsTransactionData
     attr_accessor :client_reference_information
 
-    # Mandate Reference Data.
+    # (Conditional) Mandate Reference Data.   Required with exactly one entry for purchase intents created with Credentials for instruction; optional for other purchase intents. 
     attr_accessor :mandate_reference_data
 
-    # (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P` 
+    # (Conditional) Type of the transaction. This field is used to determine the type of transaction and the associated processing rules.   Possible values:     - `PURCHASE` (Default)   - `BILL_PAYMENT`   - `MONEY_TRANSFER`   - `DISBURSEMENT`   - `P2P`    Ignored for purchase intents created with Credentials for instruction. 
     attr_accessor :type
 
     attr_accessor :order_information
 
-    # (Conditional) URL of the payment service provider.
+    # (Conditional) URL of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :payment_service_provider_url
 
-    # (Conditional) Name of the payment service provider.
+    # (Conditional) Name of the payment service provider. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :payment_service_provider_name
 
-    # (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase.
+    # (Conditional) Digital Payment Application generated order/invoice number corresponding to a Consumer purchase. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :merchant_order_id
 
     attr_accessor :merchant_information
 
     attr_accessor :payment_options
 
+    # (Optional) Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :attachments
 
     # Attribute mapping from ruby-style variable name to JSON key.

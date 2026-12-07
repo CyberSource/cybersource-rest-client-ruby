@@ -14,9 +14,10 @@ require 'date'
 module CyberSource
   # Buyer Information data. Contains consumer identification and preference details.
   class Iccv1tokensBuyerInformation
-    # Reference identifier of the Consumer.
+    # (Optional) Reference identifier of the Consumer.
     attr_accessor :merchant_customer_id
 
+    # (Optional)
     attr_accessor :personal_identification
 
     # (Required) Consumer-provided language choice. ISO 639-1 Code

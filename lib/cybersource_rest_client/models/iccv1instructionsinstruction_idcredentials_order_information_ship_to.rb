@@ -17,16 +17,16 @@ module CyberSource
     # (Conditional) Reference identifier of the address Conditionality - Required when address is already registered with VACP System. Optional for requests when address fields are provided. 
     attr_accessor :address_id
 
-    # Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
+    # (Optional) Name of the business; Name of the community; c/o Name etc. Notes - Shipping Address - The final recipient's name will be captured  in deliveryContacts field. Billing Address - The Card Holder or Consumer Name will be recorded as part of Card or Order Information. 
     attr_accessor :district
 
     # (Conditional) Address line 1 Conditionality - Required when used with the DPA Registration operation in the Management Service APIs Required when address is used as shipping/delivery Address. 
     attr_accessor :address1
 
-    # Address line 2.
+    # (Optional) Address line 2.
     attr_accessor :address2
 
-    # Address line 3.
+    # (Optional) Address line 3.
     attr_accessor :address3
 
     # (Conditional) Address city Conditionality - When used with the DPA Registration operation in the Management  Service APIs at least one of the following is required   - both city and state - zip Required if this is a shipping address in a valid format for the country 
@@ -35,40 +35,40 @@ module CyberSource
     # (Conditional) Address state Recommendation to support ISO 3166-2 format i.e. made up of ISO 3166-1 alpha 2 country code,  followed by an alphanumeric string of 3 characters representing the state or sub-division Conditionality -  When used with the DPA Registration operation in the Management Service APIs at least one of the following is required   - both city and state - zip Required if this is a shipping address in a valid format for the country. 
     attr_accessor :administrative_area
 
-    # Address country code ISO 3166-1 alpha-2 country code.
+    # (Required) Address country code ISO 3166-1 alpha-2 country code.
     attr_accessor :country
 
-    # Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
+    # (Conditional) Address zip/postal code Conditionality - When used with the DPA Registration operation in th Management Service APIs  at least one of the following is required.   - both city and state   - zip Required if this is a shipping address in a valid format for the country and has a postal code or zip code 
     attr_accessor :postal_code
 
-    # Date and time the address was created. UTC time in Unix epoch format.
+    # (Optional) Date and time the address was created. UTC time in Unix epoch format.
     attr_accessor :create_time
 
-    # Date and time the address was last used. UTC time in Unix epoch format.
+    # (Optional) Date and time the address was last used. UTC time in Unix epoch format.
     attr_accessor :last_used_time
 
-    # First name of the recipient.
+    # (Optional) First name of the recipient.
     attr_accessor :first_name
 
-    # Middle name of the recipient.
+    # (Optional) Middle name of the recipient.
     attr_accessor :middle_name
 
-    # Last name of the recipient.
+    # (Optional) Last name of the recipient.
     attr_accessor :last_name
 
-    # Consumer-provided email address.
+    # (Optional) Consumer-provided email address.
     attr_accessor :email
 
-    # Phone number country code as defined by the International Telecommunication Union.
+    # (Required) Phone number country code as defined by the International Telecommunication Union.
     attr_accessor :country_calling_code
 
-    # Phone number without country code.
+    # (Required) Phone number without country code.
     attr_accessor :phone_number
 
-    # Indicates that the phone number provided is not capable of receiving text messages.
+    # (Optional) Indicates that the phone number provided is not capable of receiving text messages.
     attr_accessor :number_is_voice_only
 
-    # Consumer-provided delivery instructions.
+    # (Optional) Consumer-provided delivery instructions.
     attr_accessor :instructions
 
     # Attribute mapping from ruby-style variable name to JSON key.

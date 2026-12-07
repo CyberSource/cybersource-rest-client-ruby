@@ -94,7 +94,7 @@ module CyberSource
         :'card_product_id' => :'String',
         :'card_product_description' => :'String',
         :'status' => :'String',
-        :'warnings' => :'Array<UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsightsWarnings>'
+        :'warnings' => :'Array<VpriInsightWarnings>'
       }
     end
 

@@ -127,7 +127,7 @@ module CyberSource
         :'enable_merchant_email_notifications' => :'BOOLEAN',
         :'merchant_email' => :'String',
         :'custom_labels' => :'Array<InvoicingV2InvoicesPost201ResponseInvoiceInformationCustomLabels>',
-        :'custom_redirect_urls' => :'InvoicingV2InvoiceSettingsGet200ResponseInvoiceSettingsInformationCustomRedirectUrls'
+        :'custom_redirect_urls' => :'InvoiceSettingsInformationCustomRedirectUrls'
       }
     end
 

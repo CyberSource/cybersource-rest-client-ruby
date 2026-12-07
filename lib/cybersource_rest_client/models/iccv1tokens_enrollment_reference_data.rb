@@ -12,12 +12,12 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Enrollment Reference Data. Links the enrollment to an existing token reference.
+  # (Required) Enrollment Reference Data. Links the enrollment to an existing token reference.
   class Iccv1tokensEnrollmentReferenceData
-    # Type of Enrollment Reference Data.
+    # (Required) Type of Enrollment Reference Data.
     attr_accessor :enrollment_reference_type
 
-    # Provider of Enrollment Reference Data.
+    # (Optional) Provider of Enrollment Reference Data.
     attr_accessor :enrollment_reference_provider
 
     # Attribute mapping from ruby-style variable name to JSON key.

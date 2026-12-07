@@ -43,6 +43,12 @@ describe 'AgenticCardEnrollmentResponse202' do
     end
   end
 
+  describe 'test attribute "tokenized_card_id"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   describe 'test attribute "pending_events"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers

@@ -47,6 +47,15 @@ module CyberSource
 
     attr_accessor :tax_details
 
+    # Amount being charged for the insurance fee.<br><br>  Optional field. 
+    attr_accessor :insurance_amount
+
+    # Exchange rate returned by the DCC service. Includes a decimal point and a maximum of 4 decimal places.<br><br>  Optional field. 
+    attr_accessor :exchange_rate
+
+    # Time stamp for the exchange rate. This value is returned by the DCC service.<br><br>  Format: `YYYYMMDD~HH:MM` where ~ denotes a space.<br><br>  Optional field. 
+    attr_accessor :exchange_rate_time_stamp
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -61,7 +70,10 @@ module CyberSource
         :'sub_total_amount' => :'subTotalAmount',
         :'service_fee_amount' => :'serviceFeeAmount',
         :'tax_amount' => :'taxAmount',
-        :'tax_details' => :'taxDetails'
+        :'tax_details' => :'taxDetails',
+        :'insurance_amount' => :'insuranceAmount',
+        :'exchange_rate' => :'exchangeRate',
+        :'exchange_rate_time_stamp' => :'exchangeRateTimeStamp'
       }
     end
 
@@ -79,7 +91,10 @@ module CyberSource
         :'sub_total_amount' => :'sub_total_amount',
         :'service_fee_amount' => :'service_fee_amount',
         :'tax_amount' => :'tax_amount',
-        :'tax_details' => :'tax_details'
+        :'tax_details' => :'tax_details',
+        :'insurance_amount' => :'insurance_amount',
+        :'exchange_rate' => :'exchange_rate',
+        :'exchange_rate_time_stamp' => :'exchange_rate_time_stamp'
       }
     end
 
@@ -97,7 +112,10 @@ module CyberSource
         :'sub_total_amount' => :'String',
         :'service_fee_amount' => :'String',
         :'tax_amount' => :'String',
-        :'tax_details' => :'Array<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails>'
+        :'tax_details' => :'Array<Ucv1sessionsDataOrderInformationAmountDetailsTaxDetails>',
+        :'insurance_amount' => :'String',
+        :'exchange_rate' => :'String',
+        :'exchange_rate_time_stamp' => :'String'
       }
     end
 
@@ -158,6 +176,18 @@ module CyberSource
           self.tax_details = value
         end
       end
+
+      if attributes.has_key?(:'insuranceAmount')
+        self.insurance_amount = attributes[:'insuranceAmount']
+      end
+
+      if attributes.has_key?(:'exchangeRate')
+        self.exchange_rate = attributes[:'exchangeRate']
+      end
+
+      if attributes.has_key?(:'exchangeRateTimeStamp')
+        self.exchange_rate_time_stamp = attributes[:'exchangeRateTimeStamp']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -215,6 +245,24 @@ module CyberSource
       @currency = currency
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] insurance_amount Value to be assigned
+    def insurance_amount=(insurance_amount)
+      @insurance_amount = insurance_amount
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] exchange_rate Value to be assigned
+    def exchange_rate=(exchange_rate)
+      @exchange_rate = exchange_rate
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] exchange_rate_time_stamp Value to be assigned
+    def exchange_rate_time_stamp=(exchange_rate_time_stamp)
+      @exchange_rate_time_stamp = exchange_rate_time_stamp
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -231,7 +279,10 @@ module CyberSource
           sub_total_amount == o.sub_total_amount &&
           service_fee_amount == o.service_fee_amount &&
           tax_amount == o.tax_amount &&
-          tax_details == o.tax_details
+          tax_details == o.tax_details &&
+          insurance_amount == o.insurance_amount &&
+          exchange_rate == o.exchange_rate &&
+          exchange_rate_time_stamp == o.exchange_rate_time_stamp
     end
 
     # @see the `==` method
@@ -243,7 +294,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [total_amount, freight_amount, duty_amount, discount_amount, tax_applied_after_discount, tax_applied_level, currency, surcharge, sub_total_amount, service_fee_amount, tax_amount, tax_details].hash
+      [total_amount, freight_amount, duty_amount, discount_amount, tax_applied_after_discount, tax_applied_level, currency, surcharge, sub_total_amount, service_fee_amount, tax_amount, tax_details, insurance_amount, exchange_rate, exchange_rate_time_stamp].hash
     end
 
     # Builds the object from hash

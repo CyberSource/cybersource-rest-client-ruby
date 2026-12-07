@@ -19,14 +19,26 @@ module CyberSource
     # Instruction identifier.
     attr_accessor :instruction_id
 
-    # Status of the Retrieve Payment Credentials request.
+    # Status of the Retrieve Payment Credentials request.   Possible values:   - `COMPLETED` - the signed payload is present and ready for use by the merchant's payment processor. 
     attr_accessor :status
-
-    # First Party Authorization Token/code.
-    attr_accessor :authorization
 
     # Signed payload containing the payment credentials.
     attr_accessor :signed_payload
+
+    # Card network of the credential. Returned for purchase intents created with Credentials for instruction.
+    attr_accessor :network
+
+    # Last four digits of the card number. Returned for purchase intents created with Credentials for instruction.
+    attr_accessor :pan_last_four
+
+    # Card expiration month, 2 digits. Returned for purchase intents created with Credentials for instruction.
+    attr_accessor :pan_expiration_month
+
+    # Card expiration year, 4 digits. Returned for purchase intents created with Credentials for instruction.
+    attr_accessor :pan_expiration_year
+
+    # Payment Account Reference, returned when available, for purchase intents created with Credentials for instruction.
+    attr_accessor :payment_account_reference
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -34,8 +46,12 @@ module CyberSource
         :'client_correlation_id' => :'clientCorrelationId',
         :'instruction_id' => :'instructionId',
         :'status' => :'status',
-        :'authorization' => :'authorization',
-        :'signed_payload' => :'signedPayload'
+        :'signed_payload' => :'signedPayload',
+        :'network' => :'network',
+        :'pan_last_four' => :'panLastFour',
+        :'pan_expiration_month' => :'panExpirationMonth',
+        :'pan_expiration_year' => :'panExpirationYear',
+        :'payment_account_reference' => :'paymentAccountReference'
       }
     end
 
@@ -45,8 +61,12 @@ module CyberSource
         :'client_correlation_id' => :'client_correlation_id',
         :'instruction_id' => :'instruction_id',
         :'status' => :'status',
-        :'authorization' => :'authorization',
-        :'signed_payload' => :'signed_payload'
+        :'signed_payload' => :'signed_payload',
+        :'network' => :'network',
+        :'pan_last_four' => :'pan_last_four',
+        :'pan_expiration_month' => :'pan_expiration_month',
+        :'pan_expiration_year' => :'pan_expiration_year',
+        :'payment_account_reference' => :'payment_account_reference'
       }
     end
 
@@ -56,8 +76,12 @@ module CyberSource
         :'client_correlation_id' => :'String',
         :'instruction_id' => :'String',
         :'status' => :'String',
-        :'authorization' => :'String',
-        :'signed_payload' => :'String'
+        :'signed_payload' => :'String',
+        :'network' => :'String',
+        :'pan_last_four' => :'String',
+        :'pan_expiration_month' => :'String',
+        :'pan_expiration_year' => :'String',
+        :'payment_account_reference' => :'String'
       }
     end
 
@@ -81,12 +105,28 @@ module CyberSource
         self.status = attributes[:'status']
       end
 
-      if attributes.has_key?(:'authorization')
-        self.authorization = attributes[:'authorization']
-      end
-
       if attributes.has_key?(:'signedPayload')
         self.signed_payload = attributes[:'signedPayload']
+      end
+
+      if attributes.has_key?(:'network')
+        self.network = attributes[:'network']
+      end
+
+      if attributes.has_key?(:'panLastFour')
+        self.pan_last_four = attributes[:'panLastFour']
+      end
+
+      if attributes.has_key?(:'panExpirationMonth')
+        self.pan_expiration_month = attributes[:'panExpirationMonth']
+      end
+
+      if attributes.has_key?(:'panExpirationYear')
+        self.pan_expiration_year = attributes[:'panExpirationYear']
+      end
+
+      if attributes.has_key?(:'paymentAccountReference')
+        self.payment_account_reference = attributes[:'paymentAccountReference']
       end
     end
 
@@ -121,8 +161,12 @@ module CyberSource
           client_correlation_id == o.client_correlation_id &&
           instruction_id == o.instruction_id &&
           status == o.status &&
-          authorization == o.authorization &&
-          signed_payload == o.signed_payload
+          signed_payload == o.signed_payload &&
+          network == o.network &&
+          pan_last_four == o.pan_last_four &&
+          pan_expiration_month == o.pan_expiration_month &&
+          pan_expiration_year == o.pan_expiration_year &&
+          payment_account_reference == o.payment_account_reference
     end
 
     # @see the `==` method
@@ -134,7 +178,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, instruction_id, status, authorization, signed_payload].hash
+      [client_correlation_id, instruction_id, status, signed_payload, network, pan_last_four, pan_expiration_month, pan_expiration_year, payment_account_reference].hash
     end
 
     # Builds the object from hash

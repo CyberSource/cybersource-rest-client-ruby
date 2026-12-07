@@ -12,12 +12,13 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
-  # Order information.
+  # (Required) Order information for this transaction.
   class Iccv1instructionsinstructionIdcredentialsOrderInformation
     attr_accessor :amount_detail
 
     attr_accessor :ship_to
 
+    # (Optional) Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :line_items
 
     # (Conditional) An indication of the manner in which the purchased goods are to be delivered   Possible values:     - `NO_DELIVERY`   - `ADDRESS_BILLING`   - `ADDRESS_ON_FILE`   - `ADDRESS_OTHER`   - `PICKUP`   - `ELECTRONIC` 
@@ -48,7 +49,7 @@ module CyberSource
       {
         :'amount_detail' => :'IccAmountDetail',
         :'ship_to' => :'Iccv1instructionsinstructionIdcredentialsOrderInformationShipTo',
-        :'line_items' => :'Array<Iccv1instructionsinstructionIdcredentialsOrderInformationLineItems>',
+        :'line_items' => :'Array<Iccv1instructionsinstructionIdcredentialsTransactionDataOrderInformationLineItems>',
         :'delivery_method' => :'String'
       }
     end

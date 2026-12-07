@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **state** | **String** | Acquirer state. | [optional] 
 **postal_code** | **String** | Acquirer postal code. | [optional] 
 **country** | **String** | Acquirer country used for Payment Facilitator scenarios. | [optional] 
-**service_providername** | **String** | Contains transfer service provider name. | [optional] 
+**service_provider_name** | **String** | Contains transfer service provider name. | [optional] 
 
 

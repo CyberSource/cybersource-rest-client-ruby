@@ -37,7 +37,7 @@ module CyberSource
     attr_accessor :country
 
     # Contains transfer service provider name.
-    attr_accessor :service_providername
+    attr_accessor :service_provider_name
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -50,7 +50,7 @@ module CyberSource
         :'state' => :'state',
         :'postal_code' => :'postalCode',
         :'country' => :'country',
-        :'service_providername' => :'serviceProvidername'
+        :'service_provider_name' => :'serviceProviderName'
       }
     end
 
@@ -65,7 +65,7 @@ module CyberSource
         :'state' => :'state',
         :'postal_code' => :'postal_code',
         :'country' => :'country',
-        :'service_providername' => :'service_providername'
+        :'service_provider_name' => :'service_provider_name'
       }
     end
 
@@ -80,7 +80,7 @@ module CyberSource
         :'state' => :'String',
         :'postal_code' => :'String',
         :'country' => :'String',
-        :'service_providername' => :'String'
+        :'service_provider_name' => :'String'
       }
     end
 
@@ -124,8 +124,8 @@ module CyberSource
         self.country = attributes[:'country']
       end
 
-      if attributes.has_key?(:'serviceProvidername')
-        self.service_providername = attributes[:'serviceProvidername']
+      if attributes.has_key?(:'serviceProviderName')
+        self.service_provider_name = attributes[:'serviceProviderName']
       end
     end
 
@@ -185,9 +185,9 @@ module CyberSource
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] service_providername Value to be assigned
-    def service_providername=(service_providername)
-      @service_providername = service_providername
+    # @param [Object] service_provider_name Value to be assigned
+    def service_provider_name=(service_provider_name)
+      @service_provider_name = service_provider_name
     end
 
     # Checks equality by comparing each attribute.
@@ -203,7 +203,7 @@ module CyberSource
           state == o.state &&
           postal_code == o.postal_code &&
           country == o.country &&
-          service_providername == o.service_providername
+          service_provider_name == o.service_provider_name
     end
 
     # @see the `==` method
@@ -215,7 +215,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [aggregator_id, name, sub_merchant, street_address, city, state, postal_code, country, service_providername].hash
+      [aggregator_id, name, sub_merchant, street_address, city, state, postal_code, country, service_provider_name].hash
     end
 
     # Builds the object from hash

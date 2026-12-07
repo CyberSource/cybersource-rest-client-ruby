@@ -14,7 +14,7 @@ require 'date'
 module CyberSource
   # Authentication Context data. Describes the authentication action performed.
   class Iccv1tokensAuthenticationContext
-    # Authentication Context action.
+    # (Optional) Authentication Context action.
     attr_accessor :action
 
     # Attribute mapping from ruby-style variable name to JSON key.

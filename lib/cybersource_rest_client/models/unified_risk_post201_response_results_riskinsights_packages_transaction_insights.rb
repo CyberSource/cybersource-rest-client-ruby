@@ -61,7 +61,7 @@ module CyberSource
         :'name' => :'String',
         :'type' => :'String',
         :'score' => :'Integer',
-        :'insights' => :'UnifiedRiskPost201ResponseResultsRISKINSIGHTSPackagesTransactionInsightsInsights',
+        :'insights' => :'RISKINSIGHTSPackagesTransactionInsightsInsights',
         :'additional_data' => :'VpriTransactionInsightsAdditionalData'
       }
     end

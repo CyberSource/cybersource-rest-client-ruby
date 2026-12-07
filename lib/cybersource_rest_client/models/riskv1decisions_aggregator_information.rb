@@ -14,26 +14,26 @@ require 'date'
 module CyberSource
   class Riskv1decisionsAggregatorInformation
     # Full payfac (payment facilitator) name required to assist issuer screening.
-    attr_accessor :service_provider_name
+    attr_accessor :service_providername
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'service_provider_name' => :'serviceProviderName'
+        :'service_providername' => :'serviceProvidername'
       }
     end
 
     # Attribute mapping from JSON key to ruby-style variable name.
     def self.json_map
       {
-        :'service_provider_name' => :'service_provider_name'
+        :'service_providername' => :'service_providername'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'service_provider_name' => :'String'
+        :'service_providername' => :'String'
       }
     end
 
@@ -45,8 +45,8 @@ module CyberSource
       # convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h| h[k.to_sym] = v }
 
-      if attributes.has_key?(:'serviceProviderName')
-        self.service_provider_name = attributes[:'serviceProviderName']
+      if attributes.has_key?(:'serviceProvidername')
+        self.service_providername = attributes[:'serviceProvidername']
       end
     end
 
@@ -64,9 +64,9 @@ module CyberSource
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] service_provider_name Value to be assigned
-    def service_provider_name=(service_provider_name)
-      @service_provider_name = service_provider_name
+    # @param [Object] service_providername Value to be assigned
+    def service_providername=(service_providername)
+      @service_providername = service_providername
     end
 
     # Checks equality by comparing each attribute.
@@ -74,7 +74,7 @@ module CyberSource
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          service_provider_name == o.service_provider_name
+          service_providername == o.service_providername
     end
 
     # @see the `==` method
@@ -86,7 +86,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [service_provider_name].hash
+      [service_providername].hash
     end
 
     # Builds the object from hash

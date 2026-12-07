@@ -54,7 +54,7 @@ module CyberSource
         :'products' => :'Hash<String, PaymentsProductsServiceFeeConfigurationInformationConfigurationsProducts>',
         :'terminal_id' => :'String',
         :'merchant_id' => :'String',
-        :'merchant_information' => :'PaymentsProductsServiceFeeConfigurationInformationConfigurationsMerchantInformation',
+        :'merchant_information' => :'ConfigurationsMerchantInformation',
         :'payment_information' => :'Array<PaymentsProductsServiceFeeConfigurationInformationConfigurationsPaymentInformation>'
       }
     end

@@ -13,10 +13,10 @@ require 'date'
 
 module CyberSource
   class IccLineItemAdditionalInfo
-    # Key for the additional information.
+    # (Optional) Key for the additional information.
     attr_accessor :key
 
-    # Value for the additional information.
+    # (Optional) Value for the additional information.
     attr_accessor :value
 
     # Attribute mapping from ruby-style variable name to JSON key.

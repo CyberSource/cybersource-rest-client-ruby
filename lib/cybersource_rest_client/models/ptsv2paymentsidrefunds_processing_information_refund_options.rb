@@ -19,11 +19,15 @@ module CyberSource
     # Alternative reference number that can be up to 12 characters in length. If this field is used, it overrides any data added to the ccCaptureService_reconciliationID field. You can use this value to reconcile Cybersource reports with processor reports.
     attr_accessor :reconciliation_id_alternate
 
+    # Indicates whether to skip fast refund processing for this refund request.  Applicable to follow-on refunds for merchants in India that use VPC processors.  Possible values: - `true`: Process the refund as a standard batch file refund. - `false`: Process the refund as a fast refund. 
+    attr_accessor :skip_fast_refund
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'reason' => :'reason',
-        :'reconciliation_id_alternate' => :'reconciliationIdAlternate'
+        :'reconciliation_id_alternate' => :'reconciliationIdAlternate',
+        :'skip_fast_refund' => :'skipFastRefund'
       }
     end
 
@@ -31,7 +35,8 @@ module CyberSource
     def self.json_map
       {
         :'reason' => :'reason',
-        :'reconciliation_id_alternate' => :'reconciliation_id_alternate'
+        :'reconciliation_id_alternate' => :'reconciliation_id_alternate',
+        :'skip_fast_refund' => :'skip_fast_refund'
       }
     end
 
@@ -39,7 +44,8 @@ module CyberSource
     def self.swagger_types
       {
         :'reason' => :'String',
-        :'reconciliation_id_alternate' => :'String'
+        :'reconciliation_id_alternate' => :'String',
+        :'skip_fast_refund' => :'BOOLEAN'
       }
     end
 
@@ -57,6 +63,10 @@ module CyberSource
 
       if attributes.has_key?(:'reconciliationIdAlternate')
         self.reconciliation_id_alternate = attributes[:'reconciliationIdAlternate']
+      end
+
+      if attributes.has_key?(:'skipFastRefund')
+        self.skip_fast_refund = attributes[:'skipFastRefund']
       end
     end
 
@@ -85,7 +95,8 @@ module CyberSource
       return true if self.equal?(o)
       self.class == o.class &&
           reason == o.reason &&
-          reconciliation_id_alternate == o.reconciliation_id_alternate
+          reconciliation_id_alternate == o.reconciliation_id_alternate &&
+          skip_fast_refund == o.skip_fast_refund
     end
 
     # @see the `==` method
@@ -97,7 +108,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [reason, reconciliation_id_alternate].hash
+      [reason, reconciliation_id_alternate, skip_fast_refund].hash
     end
 
     # Builds the object from hash

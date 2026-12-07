@@ -13,7 +13,7 @@ require 'date'
 
 module CyberSource
   class AgenticConfirmTransactionEventsRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :payment_information
@@ -21,12 +21,23 @@ module CyberSource
     # (Required) Contains Transaction, Order and Payment Confirmation Events.
     attr_accessor :confirmation_data
 
+    attr_accessor :agent
+
+    # (Optional) For purchase intents created with Credentials for instruction only. Set to true to mark the purchase intent COMPLETED and prevent further credential retrievals. Ignored for other purchase intents. Optional even for the VIC V2 bundle API, where the instruction was created by /icc/v1/credentials-for-instruction; when omitted or false, the purchase intent stays ACTIVE. Send true only when no further credential retrievals are needed; it also overrides the mandateReferenceData status values.
+    attr_accessor :instruction_completed
+
+    # (Optional) For other purchase intents only; ignored for purchase intents created with Credentials for instruction. Set to true to mark all mandates linked to this purchase intent as completed, with your agent treated as the authoritative source for reconciliation.
+    attr_accessor :mandates_completed
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'client_correlation_id' => :'clientCorrelationId',
         :'payment_information' => :'paymentInformation',
-        :'confirmation_data' => :'confirmationData'
+        :'confirmation_data' => :'confirmationData',
+        :'agent' => :'agent',
+        :'instruction_completed' => :'instructionCompleted',
+        :'mandates_completed' => :'mandatesCompleted'
       }
     end
 
@@ -35,7 +46,10 @@ module CyberSource
       {
         :'client_correlation_id' => :'client_correlation_id',
         :'payment_information' => :'payment_information',
-        :'confirmation_data' => :'confirmation_data'
+        :'confirmation_data' => :'confirmation_data',
+        :'agent' => :'agent',
+        :'instruction_completed' => :'instruction_completed',
+        :'mandates_completed' => :'mandates_completed'
       }
     end
 
@@ -44,7 +58,10 @@ module CyberSource
       {
         :'client_correlation_id' => :'String',
         :'payment_information' => :'Iccv1tokensPaymentInformation',
-        :'confirmation_data' => :'Array<Iccv1instructionsinstructionIdconfirmationsConfirmationData>'
+        :'confirmation_data' => :'Array<Iccv1instructionsinstructionIdconfirmationsConfirmationData>',
+        :'agent' => :'Iccv1credentialsforinstructionAgent',
+        :'instruction_completed' => :'BOOLEAN',
+        :'mandates_completed' => :'BOOLEAN'
       }
     end
 
@@ -68,6 +85,18 @@ module CyberSource
         if (value = attributes[:'confirmationData']).is_a?(Array)
           self.confirmation_data = value
         end
+      end
+
+      if attributes.has_key?(:'agent')
+        self.agent = attributes[:'agent']
+      end
+
+      if attributes.has_key?(:'instructionCompleted')
+        self.instruction_completed = attributes[:'instructionCompleted']
+      end
+
+      if attributes.has_key?(:'mandatesCompleted')
+        self.mandates_completed = attributes[:'mandatesCompleted']
       end
     end
 
@@ -125,7 +154,10 @@ module CyberSource
       self.class == o.class &&
           client_correlation_id == o.client_correlation_id &&
           payment_information == o.payment_information &&
-          confirmation_data == o.confirmation_data
+          confirmation_data == o.confirmation_data &&
+          agent == o.agent &&
+          instruction_completed == o.instruction_completed &&
+          mandates_completed == o.mandates_completed
     end
 
     # @see the `==` method
@@ -137,7 +169,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [client_correlation_id, payment_information, confirmation_data].hash
+      [client_correlation_id, payment_information, confirmation_data, agent, instruction_completed, mandates_completed].hash
     end
 
     # Builds the object from hash

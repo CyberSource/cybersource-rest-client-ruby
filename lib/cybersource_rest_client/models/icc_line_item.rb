@@ -12,29 +12,31 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
+  # (Optional)
   class IccLineItem
-    # Unique identifier for the product.
+    # (Optional) Unique identifier for the product.
     attr_accessor :product_sku
 
-    # Name of the product.
+    # (Optional) Name of the product.
     attr_accessor :product_name
 
     # (Conditional) Quantity of the product.
     attr_accessor :quantity
 
-    # The price of a single unit.
+    # (Optional) The price of a single unit.
     attr_accessor :unit_price
 
-    # ISO 4217 currency code. Currency in which the unit price is expressed.
+    # (Optional) ISO 4217 currency code. Currency in which the unit price is expressed.
     attr_accessor :unit_price_currency
 
     attr_accessor :amount_detail
 
-    # URL of the product.
+    # (Optional) URL of the product.
     attr_accessor :product_url
 
     attr_accessor :policies
 
+    # (Optional)
     attr_accessor :additional_info
 
     # Attribute mapping from ruby-style variable name to JSON key.

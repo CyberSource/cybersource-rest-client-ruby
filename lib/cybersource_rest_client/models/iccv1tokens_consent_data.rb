@@ -13,19 +13,19 @@ require 'date'
 
 module CyberSource
   class Iccv1tokensConsentData
-    # Unique identifier for the consent.
+    # (Required) Unique identifier for the consent.
     attr_accessor :id
 
-    # Type of the consent.   Possible value:     - `PERSONALIZATION` 
+    # (Required) Type of the consent.   Possible value:     - `PERSONALIZATION` 
     attr_accessor :type
 
-    # Source of the consent.
+    # (Required) Source of the consent.
     attr_accessor :source
 
-    # Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
+    # (Required) Date and time when the consent was accepted by the consumer. UTC time in Unix epoch format.
     attr_accessor :accepted_time
 
-    # Date and time until which the consent remains effective. UTC time in Unix epoch format.
+    # (Required) Date and time until which the consent remains effective. UTC time in Unix epoch format.
     attr_accessor :effective_until
 
     # Attribute mapping from ruby-style variable name to JSON key.

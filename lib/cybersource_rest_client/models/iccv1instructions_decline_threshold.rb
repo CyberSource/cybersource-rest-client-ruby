@@ -14,10 +14,10 @@ require 'date'
 module CyberSource
   # Decline Threshold data. Defines the maximum transaction amount the consumer is willing to authorize under this mandate.
   class Iccv1instructionsDeclineThreshold
-    # Transaction Decline Threshold amount.
+    # (Required) Transaction Decline Threshold amount.
     attr_accessor :amount
 
-    # ISO 4217 currency code. Currency in which the Transaction Decline Threshold amount is expressed.
+    # (Required) Any 3-character ISO 4217 currency code is accepted; there is no additional currency restriction. Currency in which the Transaction Decline Threshold amount is expressed.
     attr_accessor :currency_code
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -65,11 +65,19 @@ module CyberSource
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      #if !@amount.nil? && @amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      if @amount.nil?
+        invalid_properties.push('invalid value for "amount", amount cannot be nil.')
+      end
+
+      #if @amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
         #invalid_properties.push('invalid value for "amount", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/.')
       #end
 
-      #if !@currency_code.nil? && @currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      if @currency_code.nil?
+        invalid_properties.push('invalid value for "currency_code", currency_code cannot be nil.')
+      end
+
+      #if @currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
         #invalid_properties.push('invalid value for "currency_code", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/.')
       #end
 
@@ -79,15 +87,21 @@ module CyberSource
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      #return false if !@amount.nil? && @amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
-      #return false if !@currency_code.nil? && @currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      return false if @amount.nil?
+      #return false if @amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      return false if @currency_code.nil?
+      #return false if @currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
       true
     end
 
     # Custom attribute writer method with validation
     # @param [Object] amount Value to be assigned
     def amount=(amount)
-      #if !amount.nil? && amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      #if amount.nil?
+        #fail ArgumentError, 'amount cannot be nil'
+      #end
+
+      #if amount !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
         #fail ArgumentError, 'invalid value for "amount", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/.'
       #end
 
@@ -97,7 +111,11 @@ module CyberSource
     # Custom attribute writer method with validation
     # @param [Object] currency_code Value to be assigned
     def currency_code=(currency_code)
-      #if !currency_code.nil? && currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
+      #if currency_code.nil?
+        #fail ArgumentError, 'currency_code cannot be nil'
+      #end
+
+      #if currency_code !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/)
         #fail ArgumentError, 'invalid value for "currency_code", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.+$/.'
       #end
 

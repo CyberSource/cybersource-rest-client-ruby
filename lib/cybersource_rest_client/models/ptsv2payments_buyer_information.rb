@@ -16,6 +16,9 @@ module CyberSource
     # Your identifier for the customer.  When a subscription or customer profile is being created, the maximum length for this field for most processors is 30. Otherwise, the maximum length is 100.  #### Comercio Latino For recurring payments in Mexico, the value is the customer's contract number. Note Before you request the authorization, you must inform the issuer of the customer contract numbers that will be used for recurring transactions.  #### Worldpay VAP For a follow-on credit with Worldpay VAP, CyberSource checks the following locations, in the order given, for a customer account ID value and uses the first value it finds: 1. `customer_account_id` value in the follow-on credit request 2. Customer account ID value that was used for the capture that is being credited 3. Customer account ID value that was used for the original authorization If a customer account ID value cannot be found in any of these locations, then no value is used. 
     attr_accessor :merchant_customer_id
 
+    # Your identifier for the customer, used to identify the customer account associated with the transaction. 
+    attr_accessor :customer_account_id
+
     # Recipient's date of birth. **Format**: `YYYYMMDD`.  This field is a `pass-through`, which means that CyberSource ensures that the value is eight numeric characters but otherwise does not verify the value or modify it in any way before sending it to the processor. If the field is not required for the transaction, CyberSource does not forward it to the processor. 
     attr_accessor :date_of_birth
 
@@ -51,6 +54,7 @@ module CyberSource
     def self.attribute_map
       {
         :'merchant_customer_id' => :'merchantCustomerId',
+        :'customer_account_id' => :'customerAccountId',
         :'date_of_birth' => :'dateOfBirth',
         :'vat_registration_number' => :'vatRegistrationNumber',
         :'company_tax_id' => :'companyTaxId',
@@ -69,6 +73,7 @@ module CyberSource
     def self.json_map
       {
         :'merchant_customer_id' => :'merchant_customer_id',
+        :'customer_account_id' => :'customer_account_id',
         :'date_of_birth' => :'date_of_birth',
         :'vat_registration_number' => :'vat_registration_number',
         :'company_tax_id' => :'company_tax_id',
@@ -87,6 +92,7 @@ module CyberSource
     def self.swagger_types
       {
         :'merchant_customer_id' => :'String',
+        :'customer_account_id' => :'String',
         :'date_of_birth' => :'String',
         :'vat_registration_number' => :'String',
         :'company_tax_id' => :'String',
@@ -111,6 +117,10 @@ module CyberSource
 
       if attributes.has_key?(:'merchantCustomerId')
         self.merchant_customer_id = attributes[:'merchantCustomerId']
+      end
+
+      if attributes.has_key?(:'customerAccountId')
+        self.customer_account_id = attributes[:'customerAccountId']
       end
 
       if attributes.has_key?(:'dateOfBirth')
@@ -180,6 +190,12 @@ module CyberSource
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] customer_account_id Value to be assigned
+    def customer_account_id=(customer_account_id)
+      @customer_account_id = customer_account_id
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] date_of_birth Value to be assigned
     def date_of_birth=(date_of_birth)
       @date_of_birth = date_of_birth
@@ -233,6 +249,7 @@ module CyberSource
       return true if self.equal?(o)
       self.class == o.class &&
           merchant_customer_id == o.merchant_customer_id &&
+          customer_account_id == o.customer_account_id &&
           date_of_birth == o.date_of_birth &&
           vat_registration_number == o.vat_registration_number &&
           company_tax_id == o.company_tax_id &&
@@ -255,7 +272,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [merchant_customer_id, date_of_birth, vat_registration_number, company_tax_id, personal_identification, hashed_password, gender, language, note_to_seller, mobile_phone, wallet_id, loyalty].hash
+      [merchant_customer_id, customer_account_id, date_of_birth, vat_registration_number, company_tax_id, personal_identification, hashed_password, gender, language, note_to_seller, mobile_phone, wallet_id, loyalty].hash
     end
 
     # Builds the object from hash

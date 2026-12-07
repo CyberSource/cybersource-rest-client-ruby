@@ -105,6 +105,9 @@ module CyberSource
     # Shipping destination types
     attr_accessor :shipping_destination_types
 
+    # Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. 
+    attr_accessor :shipping_preference
+
     # Indicates if item is a gift
     attr_accessor :gift
 
@@ -144,6 +147,7 @@ module CyberSource
         :'product_description' => :'productDescription',
         :'gift_card_currency' => :'giftCardCurrency',
         :'shipping_destination_types' => :'shippingDestinationTypes',
+        :'shipping_preference' => :'shippingPreference',
         :'gift' => :'gift',
         :'passenger' => :'passenger'
       }
@@ -183,6 +187,7 @@ module CyberSource
         :'product_description' => :'product_description',
         :'gift_card_currency' => :'gift_card_currency',
         :'shipping_destination_types' => :'shipping_destination_types',
+        :'shipping_preference' => :'shipping_preference',
         :'gift' => :'gift',
         :'passenger' => :'passenger'
       }
@@ -222,6 +227,7 @@ module CyberSource
         :'product_description' => :'String',
         :'gift_card_currency' => :'String',
         :'shipping_destination_types' => :'String',
+        :'shipping_preference' => :'String',
         :'gift' => :'BOOLEAN',
         :'passenger' => :'Upv1capturecontextsDataOrderInformationPassenger'
       }
@@ -357,6 +363,10 @@ module CyberSource
 
       if attributes.has_key?(:'shippingDestinationTypes')
         self.shipping_destination_types = attributes[:'shippingDestinationTypes']
+      end
+
+      if attributes.has_key?(:'shippingPreference')
+        self.shipping_preference = attributes[:'shippingPreference']
       end
 
       if attributes.has_key?(:'gift')
@@ -579,6 +589,7 @@ module CyberSource
           product_description == o.product_description &&
           gift_card_currency == o.gift_card_currency &&
           shipping_destination_types == o.shipping_destination_types &&
+          shipping_preference == o.shipping_preference &&
           gift == o.gift &&
           passenger == o.passenger
     end
@@ -592,7 +603,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [product_code, product_name, product_sku, quantity, unit_price, unit_of_measure, total_amount, tax_rate, shipping_country_code, tax_amount, tax_applied_after_discount, tax_status_indicator, tax_type_code, amount_includes_tax, type_of_supply, commodity_code, discount_amount, discount_applied, discount_rate, invoice_number, tax_details, fulfillment_type, weight, weight_identifier, weight_unit, reference_data_code, reference_data_number, unit_tax_amount, product_description, gift_card_currency, shipping_destination_types, gift, passenger].hash
+      [product_code, product_name, product_sku, quantity, unit_price, unit_of_measure, total_amount, tax_rate, shipping_country_code, tax_amount, tax_applied_after_discount, tax_status_indicator, tax_type_code, amount_includes_tax, type_of_supply, commodity_code, discount_amount, discount_applied, discount_rate, invoice_number, tax_details, fulfillment_type, weight, weight_identifier, weight_unit, reference_data_code, reference_data_number, unit_tax_amount, product_description, gift_card_currency, shipping_destination_types, shipping_preference, gift, passenger].hash
     end
 
     # Builds the object from hash

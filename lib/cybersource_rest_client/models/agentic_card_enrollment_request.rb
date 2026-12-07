@@ -13,7 +13,7 @@ require 'date'
 
 module CyberSource
   class AgenticCardEnrollmentRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :device_information
@@ -28,10 +28,10 @@ module CyberSource
 
     attr_accessor :enrollment_reference_data
 
-    # Assurance data.
+    # (Optional) Assurance data.
     attr_accessor :assurance_data
 
-    # Consent data.
+    # (Optional) Consent data.
     attr_accessor :consent_data
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -68,11 +68,11 @@ module CyberSource
     def self.swagger_types
       {
         :'client_correlation_id' => :'String',
-        :'device_information' => :'Iccv1tokensDeviceInformation',
+        :'device_information' => :'Iccv1tokensEnrollDeviceInformation',
         :'buyer_information' => :'Iccv1tokensBuyerInformation',
         :'bill_to' => :'Iccv1tokensBillTo',
         :'consumer_identity' => :'Iccv1tokensConsumerIdentity',
-        :'payment_information' => :'Iccv1tokensPaymentInformation',
+        :'payment_information' => :'Iccv1tokensEnrollPaymentInformation',
         :'enrollment_reference_data' => :'Iccv1tokensEnrollmentReferenceData',
         :'assurance_data' => :'Array<Iccv1tokensAssuranceData>',
         :'consent_data' => :'Array<Iccv1tokensConsentData>'
@@ -160,6 +160,10 @@ module CyberSource
         invalid_properties.push('invalid value for "payment_information", payment_information cannot be nil.')
       end
 
+      if @enrollment_reference_data.nil?
+        invalid_properties.push('invalid value for "enrollment_reference_data", enrollment_reference_data cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -173,6 +177,7 @@ module CyberSource
       return false if @bill_to.nil?
       return false if @consumer_identity.nil?
       return false if @payment_information.nil?
+      return false if @enrollment_reference_data.nil?
       true
     end
 

@@ -14,10 +14,10 @@ require 'date'
 module CyberSource
   # Merchant Descriptor data.
   class IccMerchantDescriptor
-    # ISO 3166-1 alpha-2 country code.
+    # (Required) ISO 3166-1 alpha-2 country code of the merchant. This is the merchant's own country — it is not derived from the consumer's IP address or device country.
     attr_accessor :country
 
-    # Merchant URL.
+    # (Required) Merchant URL.
     attr_accessor :url
 
     # Attribute mapping from ruby-style variable name to JSON key.

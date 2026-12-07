@@ -45,7 +45,7 @@ module CyberSource
       {
         :'start_date' => :'DateTime',
         :'end_date' => :'DateTime',
-        :'interchange_clearing_level_details' => :'Array<ReportingV3InterchangeClearingLevelDetailsGet200ResponseInterchangeClearingLevelDetails>'
+        :'interchange_clearing_level_details' => :'Array<InterchangeClearingLevelDetails>'
       }
     end
 

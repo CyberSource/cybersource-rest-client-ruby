@@ -21,12 +21,18 @@ module CyberSource
     # Indicates the industry type. <br><br> Possible Values: - \"Events\" - \"Ticketing\" - \"Fuel\" - \"GAMING\" - \"DIGITAL GOODS\" - \"TELCO\" - \"Token Service Providers\" - \"Gambling\" - \"CFDs\" - \"car rental\" - \"hotel\" - \"transportation\" - \"travel package\" - \"Cruise Line\" - \"P2P\" - \"Retail\" - \"Food\" - \"Groceries\" - \"Ride Sharing\" - \"Taxi\" - \"Remittance\" - \"Crypto\" - \"Marketplaces\"<br><br>  Required field:<br> This field cannot be configured through the Merchant Experience screens in the Business Center and must be provided on a per‑transaction basis in the uc/v1/sessions API request when using PayPal Vaulting. 
     attr_accessor :industry_type
 
+    attr_accessor :sender_information
+
+    attr_accessor :merchant_information
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'vaulting_enabled' => :'vaultingEnabled',
         :'tokenized_payment_method' => :'tokenizedPaymentMethod',
-        :'industry_type' => :'industryType'
+        :'industry_type' => :'industryType',
+        :'sender_information' => :'senderInformation',
+        :'merchant_information' => :'merchantInformation'
       }
     end
 
@@ -35,7 +41,9 @@ module CyberSource
       {
         :'vaulting_enabled' => :'vaulting_enabled',
         :'tokenized_payment_method' => :'tokenized_payment_method',
-        :'industry_type' => :'industry_type'
+        :'industry_type' => :'industry_type',
+        :'sender_information' => :'sender_information',
+        :'merchant_information' => :'merchant_information'
       }
     end
 
@@ -44,7 +52,9 @@ module CyberSource
       {
         :'vaulting_enabled' => :'BOOLEAN',
         :'tokenized_payment_method' => :'Ucv1sessionsPaymentConfigurationsPAYPALTokenizedPaymentMethod',
-        :'industry_type' => :'String'
+        :'industry_type' => :'String',
+        :'sender_information' => :'Ucv1sessionsPaymentConfigurationsPAYPALSenderInformation',
+        :'merchant_information' => :'Ucv1sessionsPaymentConfigurationsPAYPALMerchantInformation'
       }
     end
 
@@ -66,6 +76,14 @@ module CyberSource
 
       if attributes.has_key?(:'industryType')
         self.industry_type = attributes[:'industryType']
+      end
+
+      if attributes.has_key?(:'senderInformation')
+        self.sender_information = attributes[:'senderInformation']
+      end
+
+      if attributes.has_key?(:'merchantInformation')
+        self.merchant_information = attributes[:'merchantInformation']
       end
     end
 
@@ -89,7 +107,9 @@ module CyberSource
       self.class == o.class &&
           vaulting_enabled == o.vaulting_enabled &&
           tokenized_payment_method == o.tokenized_payment_method &&
-          industry_type == o.industry_type
+          industry_type == o.industry_type &&
+          sender_information == o.sender_information &&
+          merchant_information == o.merchant_information
     end
 
     # @see the `==` method
@@ -101,7 +121,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [vaulting_enabled, tokenized_payment_method, industry_type].hash
+      [vaulting_enabled, tokenized_payment_method, industry_type, sender_information, merchant_information].hash
     end
 
     # Builds the object from hash

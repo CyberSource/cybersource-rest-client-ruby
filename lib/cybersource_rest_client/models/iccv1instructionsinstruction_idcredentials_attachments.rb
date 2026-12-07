@@ -14,13 +14,13 @@ require 'date'
 module CyberSource
   # Attachment data.
   class Iccv1instructionsinstructionIdcredentialsAttachments
-    # Type/Name of the image. For example - product, payment confirmation, cart etc.
+    # (Required when an attachment is sent) Type/Name of the image. For example - product, payment confirmation, cart etc.
     attr_accessor :name
 
-    # Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
+    # (Required when an attachment is sent) Content Type of the image. For example - image/jpeg, image/png, application/pdf etc.
     attr_accessor :content_type
 
-    # Image(Binary) in Base64 encoded with no padding.
+    # (Required when an attachment is sent) Image(Binary) in Base64 encoded with no padding.
     attr_accessor :content
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -75,15 +75,27 @@ module CyberSource
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      #if !@name.nil? && @name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      if @name.nil?
+        invalid_properties.push('invalid value for "name", name cannot be nil.')
+      end
+
+      #if @name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "name", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
-      #if !@content_type.nil? && @content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      if @content_type.nil?
+        invalid_properties.push('invalid value for "content_type", content_type cannot be nil.')
+      end
+
+      #if @content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "content_type", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
-      #if !@content.nil? && @content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      if @content.nil?
+        invalid_properties.push('invalid value for "content", content cannot be nil.')
+      end
+
+      #if @content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "content", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
@@ -93,16 +105,23 @@ module CyberSource
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      #return false if !@name.nil? && @name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
-      #return false if !@content_type.nil? && @content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
-      #return false if !@content.nil? && @content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @name.nil?
+      #return false if @name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @content_type.nil?
+      #return false if @content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @content.nil?
+      #return false if @content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       true
     end
 
     # Custom attribute writer method with validation
     # @param [Object] name Value to be assigned
     def name=(name)
-      #if !name.nil? && name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      #if name.nil?
+        #fail ArgumentError, 'name cannot be nil'
+      #end
+
+      #if name !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #fail ArgumentError, 'invalid value for "name", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.'
       #end
 
@@ -112,7 +131,11 @@ module CyberSource
     # Custom attribute writer method with validation
     # @param [Object] content_type Value to be assigned
     def content_type=(content_type)
-      #if !content_type.nil? && content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      #if content_type.nil?
+        #fail ArgumentError, 'content_type cannot be nil'
+      #end
+
+      #if content_type !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #fail ArgumentError, 'invalid value for "content_type", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.'
       #end
 
@@ -122,7 +145,11 @@ module CyberSource
     # Custom attribute writer method with validation
     # @param [Object] content Value to be assigned
     def content=(content)
-      #if !content.nil? && content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      #if content.nil?
+        #fail ArgumentError, 'content cannot be nil'
+      #end
+
+      #if content !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #fail ArgumentError, 'invalid value for "content", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.'
       #end
 

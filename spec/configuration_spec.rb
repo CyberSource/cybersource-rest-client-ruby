@@ -38,4 +38,19 @@ describe CyberSource::Configuration do
       end
     end
   end
+
+  describe '#timeout' do
+    it 'defaults to a finite 12 second budget, not 0 (never times out)' do
+      expect(CyberSource::Configuration.new.timeout).to eq(12)
+    end
+
+    it 'can be overridden by the merchant, including back to 0' do
+      config = CyberSource::Configuration.new
+      config.timeout = 5
+      expect(config.timeout).to eq(5)
+
+      config.timeout = 0
+      expect(config.timeout).to eq(0)
+    end
+  end
 end

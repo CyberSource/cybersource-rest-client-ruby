@@ -14,7 +14,7 @@ require 'date'
 module CyberSource
   # Frequency of the transaction. Specifies how often the transaction occurs. If the mandate contains a recurring instruction, a recurring frequency must be provided and the request.isRecurring flag should be set to true. 
   class Iccv1instructionsRecurringPaymentInformation
-    # Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` 
+    # (Optional) Frequency of the transaction.   Possible values:     - `WEEKLY`   - `MONTHLY`   - `YEARLY` 
     attr_accessor :occurrence
 
     # Attribute mapping from ruby-style variable name to JSON key.

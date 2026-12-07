@@ -12,17 +12,18 @@ Swagger Codegen version: 2.4.38
 require 'date'
 
 module CyberSource
+  # (Conditional) Required (with amountDetail) for purchase intents created with Credentials for instruction; optional for other purchase intents. 
   class Iccv1instructionsinstructionIdconfirmationsOrderInformation
-    # Unique identifier for the order
+    # (Optional) Unique identifier for the order. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :order_id
 
-    # Status of the order
+    # (Optional) Status of the order. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :order_status
 
-    # Order date (UTC time in Epoch format)
+    # (Optional) Order date (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :order_date
 
-    # Expected delivery date for the order (UTC time in Epoch format)
+    # (Optional) Expected delivery date for the order (UTC time in Epoch format). Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :expected_delivery_date
 
     attr_accessor :amount_detail
@@ -31,12 +32,13 @@ module CyberSource
 
     attr_accessor :shipping_details
 
-    # Tracking ID for the shipment
+    # (Optional) Tracking ID for the shipment. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :tracking_id
 
-    # Shipping carrier or provider
+    # (Optional) Shipping carrier or provider. Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :carrier
 
+    # (Optional) Ignored for purchase intents created with Credentials for instruction.
     attr_accessor :line_items
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -158,6 +160,10 @@ module CyberSource
         #invalid_properties.push('invalid value for "expected_delivery_date", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
 
+      if @amount_detail.nil?
+        invalid_properties.push('invalid value for "amount_detail", amount_detail cannot be nil.')
+      end
+
       #if !@tracking_id.nil? && @tracking_id !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
         #invalid_properties.push('invalid value for "tracking_id", must conform to the pattern /(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/.')
       #end
@@ -176,6 +182,7 @@ module CyberSource
       #return false if !@order_status.nil? && @order_status !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@order_date.nil? && @order_date !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@expected_delivery_date.nil? && @expected_delivery_date !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
+      return false if @amount_detail.nil?
       #return false if !@tracking_id.nil? && @tracking_id !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       #return false if !@carrier.nil? && @carrier !~ Regexp.new(/(?!^[*.,'#_\/-]+$)(?!.*\\.\/.*)^.*$/)
       true

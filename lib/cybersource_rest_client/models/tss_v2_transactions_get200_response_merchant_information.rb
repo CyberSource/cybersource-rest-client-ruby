@@ -15,24 +15,30 @@ module CyberSource
   class TssV2TransactionsGet200ResponseMerchantInformation
     attr_accessor :merchant_descriptor
 
+    # Identifier for the Acquirer Organization 
+    attr_accessor :acquirer_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'merchant_descriptor' => :'merchantDescriptor'
+        :'merchant_descriptor' => :'merchantDescriptor',
+        :'acquirer_id' => :'acquirerId'
       }
     end
 
     # Attribute mapping from JSON key to ruby-style variable name.
     def self.json_map
       {
-        :'merchant_descriptor' => :'merchant_descriptor'
+        :'merchant_descriptor' => :'merchant_descriptor',
+        :'acquirer_id' => :'acquirer_id'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'merchant_descriptor' => :'TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor'
+        :'merchant_descriptor' => :'TssV2TransactionsGet200ResponseMerchantInformationMerchantDescriptor',
+        :'acquirer_id' => :'String'
       }
     end
 
@@ -46,6 +52,10 @@ module CyberSource
 
       if attributes.has_key?(:'merchantDescriptor')
         self.merchant_descriptor = attributes[:'merchantDescriptor']
+      end
+
+      if attributes.has_key?(:'acquirerId')
+        self.acquirer_id = attributes[:'acquirerId']
       end
     end
 
@@ -62,12 +72,19 @@ module CyberSource
       true
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] acquirer_id Value to be assigned
+    def acquirer_id=(acquirer_id)
+      @acquirer_id = acquirer_id
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          merchant_descriptor == o.merchant_descriptor
+          merchant_descriptor == o.merchant_descriptor &&
+          acquirer_id == o.acquirer_id
     end
 
     # @see the `==` method
@@ -79,7 +96,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [merchant_descriptor].hash
+      [merchant_descriptor, acquirer_id].hash
     end
 
     # Builds the object from hash

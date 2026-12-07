@@ -13,21 +13,22 @@ require 'date'
 
 module CyberSource
   class AgenticUpdatePurchaseIntentRequest
-    # Client Correlation Id used during the tokenization or during FIDO assertion.
+    # (Required) Client Correlation Id used during the tokenization or during FIDO assertion. You may reuse a value, but if you do, use the same value consistently across all associated ICC calls.
     attr_accessor :client_correlation_id
 
     attr_accessor :payment_information
 
     attr_accessor :device_information
 
-    # Assurance data.
+    # (Required) At least one entry must be provided. Your integration must populate these values; they are not populated automatically (for example, by the payment iframe). A FIDO (Passkey) assertion is valid for 8 minutes. If it has expired, re-authenticate the consumer with Passkey to obtain a new assertion before calling this operation. 
     attr_accessor :assurance_data
 
+    # (Required) Mandate data.
     attr_accessor :mandates
 
     attr_accessor :buyer_information
 
-    # Recap - A summary or condensed version of user prompts that leads to the purchase.
+    # (Optional) Recap - A summary or condensed version of user prompts that leads to the purchase.
     attr_accessor :consumer_prompt
 
     # Attribute mapping from ruby-style variable name to JSON key.

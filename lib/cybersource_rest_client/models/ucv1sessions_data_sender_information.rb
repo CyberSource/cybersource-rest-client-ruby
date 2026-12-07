@@ -48,6 +48,9 @@ module CyberSource
 
     attr_accessor :account
 
+    # The email address of the sender.<br><br>  Optional field. 
+    attr_accessor :email
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -62,7 +65,8 @@ module CyberSource
         :'phone_number' => :'phoneNumber',
         :'date_of_birth' => :'dateOfBirth',
         :'account_type' => :'accountType',
-        :'account' => :'account'
+        :'account' => :'account',
+        :'email' => :'email'
       }
     end
 
@@ -80,7 +84,8 @@ module CyberSource
         :'phone_number' => :'phone_number',
         :'date_of_birth' => :'date_of_birth',
         :'account_type' => :'account_type',
-        :'account' => :'account'
+        :'account' => :'account',
+        :'email' => :'email'
       }
     end
 
@@ -98,7 +103,8 @@ module CyberSource
         :'phone_number' => :'String',
         :'date_of_birth' => :'String',
         :'account_type' => :'String',
-        :'account' => :'Ucv1sessionsDataSenderInformationAccount'
+        :'account' => :'Ucv1sessionsDataSenderInformationAccount',
+        :'email' => :'String'
       }
     end
 
@@ -156,6 +162,10 @@ module CyberSource
 
       if attributes.has_key?(:'account')
         self.account = attributes[:'account']
+      end
+
+      if attributes.has_key?(:'email')
+        self.email = attributes[:'email']
       end
     end
 
@@ -254,7 +264,8 @@ module CyberSource
           phone_number == o.phone_number &&
           date_of_birth == o.date_of_birth &&
           account_type == o.account_type &&
-          account == o.account
+          account == o.account &&
+          email == o.email
     end
 
     # @see the `==` method
@@ -266,7 +277,7 @@ module CyberSource
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [first_name, middle_name, last_name, address1, locality, administrative_area, postal_code, country_code, phone_number, date_of_birth, account_type, account].hash
+      [first_name, middle_name, last_name, address1, locality, administrative_area, postal_code, country_code, phone_number, date_of_birth, account_type, account, email].hash
     end
 
     # Builds the object from hash
